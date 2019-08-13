@@ -28,8 +28,10 @@ Below is a summary of changes to achieve this goal:
 1. Regulatory Rules to be tackled in another phase of work
  
 # Anatomy
- 
-We start by specifying three root elements: Data, Function and Annotation. For each root element, we state its form i.e. grammar structure, then as list of tasks to migrate from the current syntax to the proposed along with examples of current vs. proposed.
+
+The anatomy of Rosetta concepts are generally described using Extended Backus–Naur form and describes the Grammar Rules that governs the syntax.
+
+We start by specifying three root elements: Data, Function and Annotation. For each root element, we state its form, then as list of tasks to migrate from the current syntax to the proposed along with examples of current vs. proposed.
 
 ## Data (replaces `class`, `enums` and `record type`)
 
@@ -48,7 +50,7 @@ where:
         STRING
 - Annotation:
 
-        '[' [Annotation] [Attribute] ']'  // cross reference to existing Annotation (by Name) and one of its Attributes
+        '[' [Annotation] [Attribute] ']'  // square braces represent cross reference to existing Annotation (by Name) and one of its Attributes
 - Attribute:
 
         Name Type Cardinality (':' Definition)?
