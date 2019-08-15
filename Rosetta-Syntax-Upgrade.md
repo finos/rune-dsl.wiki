@@ -1,3 +1,4 @@
+
 This document describes the desired state for the Rosetta DSL. The primary focus of this document is on the Syntax, with details on Scoping and Validation features captured inside code examples. 
 
 Further Scoping, Validation and Code Generation details to come.
@@ -37,7 +38,7 @@ We start by specifying three root elements: Data, Function and Annotation. For e
 
 Defining Data objects takes the following form:
 
-```
+```rb
 'data' Name (':' Definition)?
     Annotation*
     Attribute+
@@ -57,9 +58,9 @@ where:
             Annotation*
 - Condition:
  
-        'condition' ':' Definition?
+        'condition' Name? ':' Definition?
             Annotation*
-            Name '=' RosettaExpression
+            RosettaExpression+
 
 ### Key Tasks with Examples:
 1. Replace `class`, `enum` and `record type` with _Data_
@@ -69,7 +70,7 @@ where:
  
 Current:
  
-```
+```rb
 class Party key <"A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such). ">
    [synonym FpML_5_10, DTCC_11_0, DTCC_9_0 , CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value Party meta id maps 2]
 {
@@ -93,7 +94,7 @@ class Party key <"A class to specify a party, without a qualification as to whet
  
 Proposed:
  
-```
+```rb
 data Party: "A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such)."
         [keyed]
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0 , CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value Party meta id maps 2]
@@ -123,7 +124,7 @@ data Party: "A class to specify a party, without a qualification as to whether t
 
 Current:
  
-```
+```rb
 class Contract key <"A class to specify a financial contract object...">
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17 meta id path "trade"]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17, Rosetta_Workbench meta id]
@@ -141,8 +142,8 @@ data rule Contract_hedgingParty <"FpML specifies that there cannot be more than 
 ```
  
 Proposed:
-```
-annotation validation: "Marks conditions and functions that are to be evaluated in the context of validation"
+```rb
+annotation keyed: "Applies to classes. Indicates when a class can be referred to by other classes via an identifier"
 
 data Contract: "A class to specify a financial contract object..."
         [keyed]
@@ -152,16 +153,16 @@ data Contract: "A class to specify a financial contract object..."
         [synonym FpML_5_10, CME_SubmissionIRS_1_0 value partyTradeIdentifier path trade.tradeHeader]
     tradeDate TradeDate (1..1): "The date on which the contract has been executed."
         ...
-    condition hedgingParty: "FpML specifies that there cannot be more than 2 hedging parties."
-        [validation]
-        if partyRole -> role = PartyRoleEnum.HedgingParty then partyRole -> role count <= 2
+    condition Contract_hedgingParty: "FpML specifies that there cannot be more than 2 hedging parties."
+         if partyRole -> role = PartyRoleEnum.HedgingParty 
+         then partyRole -> role count <= 2
 ```
 
 8. Move `choice rule` into `condition` expression blocks inside Data-Body
 10. Support syntactic sugar to pass all Attributes/Inputs into a _Function_ call when none specified
 
 Current:
-```
+```rb
 class SecurityValuationModel one of <"The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity.">
 {
     bondValuationModel BondValuationModel (0..1) <"The valuation model when the security is a bond.">;
@@ -185,12 +186,12 @@ choice rule InitialMarginCalculation_choice
 ```
  
 Proposed:
-```
+```rb
 data SecurityValuationModel: "The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity."
     bondValuationModel BondValuationModel (0..1): "The valuation model when the security is a bond."
     unitContractValuationModel UnitContractValuationModel (0..1): "The valuation model when the security is a unit contract like equity."
-    condition: OneOf
- 
+    condition: OneOf // when a function is invoked without any arguments, all the arguments in scope i.e. all data attributes
+
 data InitialMarginCalculation: "Defines the initial margin calculation applicable to a single piece of collateral."
     marginRatio number (0..1) "An element defining ..."
         [synonym FpML_5_10 value marginRatio]
@@ -199,23 +200,30 @@ data InitialMarginCalculation: "Defines the initial margin calculation applicabl
     haircut number (0..1) "An element defining a haircut ..."
         [synonym FpML_5_10 value haircut]
         ...
-    condition: "Replaces choice rule InitialMarginCalculation_choice"
+    condition InitialMarginCalculation_choice: "Replaces choice rule InitialMarginCalculation_choice"
+	    [validation]
         RequiredChoice marginRatio, haircut
 
 // See sections below for more on 'func' syntax
 //
 func OneOf: "For a set of inputs, checks exactly 1 exists, when used without arguments, takes all object attributes as input."
+	inputs:
         inputs any (1..*) // data type any does not currently exist
+        
     output:
         result boolean (1..1)
 
 func OptionalChoice: "For the set of inputs, at most 1 exists"
-    inputs any (1..*)
+    inputs:
+	    inputs any (1..*)
+	    
     output:
         result boolean (1..1)
 
 func RequiredChoice: "For the set of  inputs, exactly 1 exists"
-    inputs any (1..*)
+    inputs:
+	    inputs any (1..*)
+	    
     output:
         result boolean (1..1)
 ```
@@ -233,34 +241,39 @@ Enum and Record Type examples to follow...
 
 Functions take the form:
 
-```
+```rb
 'func' Name (':' Definition)?
     Annotation*
-    Attribute*      // to be thought of as function inputs
+    Input*
     Output
-    Condition*      // scope includes Global elements and Attributes i.e. not Output
-    Alias*
-    Operation*      // scope includes Global elements, Attributes and Output
+    Label*
+    Condition*      // scope includes Global elements, Input and Alias that don't use the output
+    Assignment*      // scope includes Global elements, Attributes and Output
     Post-Condition* // scope includes Global elements, Attributes and Output
 ```
  
 where:
+ - Input
  
+		'inputs' ':' 
+			Attribute+
 - Output
  
-        'output' ':' Defintion?
+        'output' ':'
             Attribute
-- Alias 
+- Label: used as a bookmark for long Rosetta Paths (ie `Contract -> product -> contractualProduct -> payout -> ... -> amount`) and complex expressions
         
-        'alias' ':' Definition?
-            Name '=' RosettaExpression+
-- Operation
+        'label' Name ':' Definition?
+            RosettaExpression
+- Assignment: used to build the output object
 
-        'operation' ':' Defintion?
-            RosettaExpression+
+        'assign' AttributePath ':' Definition?
+            RosettaExpression // Rosetta Expressions do not support assignment operations, hence the 
+- AttributePath refers to a reference to an attributes on a Rosetta element i.e. `Contract -> product -> ... -> quantity`
 - Post-Condition
  
-        'post-condition' ':' Defintion?
+        'post-condition' Name? ':' Definition?
+	        Annotation*
             RosettaExpression+
  
 ### Key Actions with Examples:
@@ -271,7 +284,7 @@ where:
  
 Current:
  
-```
+```rb
 calculation FixedAmount <"2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount...">
 {
     fixedAmount : calculationAmount * fixedRate * dayCountFraction
@@ -309,7 +322,67 @@ function CalculationPeriod( calculationPeriodDates CalculationPeriodDates ) <"..
  
 Proposed:
 
+```rb
+func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
+	inputs:
+        interestRatePayout InterestRatePayout (1..1)
+   
+    output:
+        fixedAmount number (1..1)
 
+    label calculationAmount: "The calculation amount as extracted from the interest rate payout"
+	    interestRatePayout -> quantity -> notionalSchedule -> notionalStepSchedule -> initialValue
+          
+    label fixedRate: "a shortcut from the Interest Rate Payout to the Fixed Rate"
+        interestRatePayout -> rateSpecification -> fixedRate -> initialValue
+
+    label dayCountFraction: "..."
+        interestRatePayout -> dayCountFraction func
+
+    assign fixedAmount: "assigns the output 'fixedAmount' with the result of the mathematical operation"
+        calculationAmount * fixedRate * dayCountFraction( interestRatePayout )
+
+func DayCountFraction: "A description of inputs and outputs for all day count fraction calculations"
+    [attached to DayCountFractionEnum]
+    
+    inputs:	
+	    interestRatePayout InterestRatePayout (1..1)
+	    
+    output:	
+	    result number (1..1)
+
+func ACT_365 specified by DayCountFraction : "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been 'inhereted' from its parent: the func DayCountFraction"
+    [attached to DayCountFractionEnum -> ACT_365]
+    
+    alias daysInPeriod:
+        CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
+        
+    operation:
+        result = daysInPeriod / 360
+
+func ResolveRateIndex: "The function to ..."
+	inputs:
+        index FloatingRateIndexEnum (1..1)
+        
+    output:
+        rate number (1..1)
+
+data CalculationPeriodResult: "..."
+	startDate date (1..1)
+	endDate date  (1..1)
+	daysInPeriod int  (1..1)
+	daysInLeapYearPeriod int  (1..1)
+	isFirstPeriod boolean  (1..1)
+	isLastPeriod boolean  (1..1)
+
+function CalculationPeriod: "..."
+	inputs:
+		calculationPeriodDates CalculationPeriodDates (1..1)
+		
+	output:
+		result CalculationPeriodResult (1..1) 
+```
+ 
 Notes on `func FixedAmount`
 
 - the `func` keyword in `alias dayCOuntFraction` resolves the function that is attached to the Enum's value.
@@ -331,63 +404,25 @@ Notes on `func ACT_365` a Function (Implementation) that is specified by a Funct
 - Validation: the func's name needs to be a value from the Enum specified in the annotation of the specification
 - Validation: the func has an 'attached to' annotation that refers to one of the Enum's values
 - Validation: for each enum value, only a single func is attached.
-
-```
-func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
-        interestRatePayout InterestRatePayout (1..1)
-   
-    output:
-        fixedAmount number (1..1)
-
-    alias: "The calculation amount as extracted from the interest rate payout"
-        calculationAmount = interestRatePayout -> quantity -> notionalSchedule -> notionalStepSchedule -> initialValue
-
-    alias: "..."
-        fixedRate = interestRatePayout -> rateSpecification -> fixedRate -> initialValue
-
-    alias: "..."
-        dayCountFraction = interestRatePayout -> dayCountFraction func
-
-    operation: "assigns the output 'fixedAmount' with the result of the mathematical operation"
-        fixedAmount = calculationAmount * fixedRate * dayCountFraction( interestRatePayout )
-
-func DayCountFraction : "A description of inputs and outputs for all day count fraction calculations"
-    [attached to DayCountFractionEnum]
-        interestRatePayout InterestRatePayout (1..1)
-    output:
-        result number (1..1)
-
-func ACT_365 specified by DayCountFraction : "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been "inhereted" from its parent: the "func DayCountFraction"
-    [attached to DayCountFractionEnum -> ACT_365]
-
-    alias daysInPeriod:
-        CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
-
-    operation:
-        result = daysInPeriod / 360
-
-func ResolveRateIndex: "The function to ..."
-        index FloatingRateIndexEnum (1..1)
-    output:
-        rate number (1..1)
-```
- 
 2. Replace `alias` with _Functions_
  
 Current:
-```
+```rb
 alias forwardFX
     ForwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
 ```
 Proposed:
-```
+```rb
 func ForwardFX:
         [alias]
+    inputs:
         forwardPayout ForwardPayout (1..1)
+        
     output:
         foreignExchange ForeignExchange (1..1)
-    operation:
-        foreignExchange = forwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
+        
+    assign foreignExchange:
+        forwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
 ```
 
 ### Usage
@@ -400,7 +435,7 @@ Annotations will be a new concept that represents non-core information. For exam
 
 Annotations can be defined in the language or in the grammar. Those defined in the language take the following form:
 
-```
+```rb
 'annotation' Name Definition?
     Attribute*
 ```
@@ -442,7 +477,7 @@ We recognise that a Rosetta reader and a Rosetta editor may want different views
  
 Everything that is between square brackets is an annotation that provides additional information and can be folded (hidden) in the editor. Taking an example of the data object `Party` from CDM, the example "reader" view should look like the below
  
-```
+```rb
 Party: "A class to specify a party..."
   - partyId : "The identifier associated with a party, e.g. the 20 digits LEI code."
   - name    : "The party name"
@@ -452,7 +487,7 @@ Party: "A class to specify a party..."
  
 An example of the function `FixedAmount` from CDM in the "reader" view:
  
-```
+```rb
 FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
     = calculationAmount * fixedRate * dayCountFraction
  
@@ -478,8 +513,7 @@ There are 4 aspects to the report:
 This is the way we currently can define regulatory context.
 We define a regulatoryRegime, mandate and segment and combine them to reference a provision.
  
-```
- 
+```rb
 regulatoryRegime ESMA_MiFID_I
 regulatoryRegime ESMA_MiFID_II
 regulatoryRegime ESMA_MiFIR
@@ -504,8 +538,7 @@ reportingStandard ISO_20022
  
 Proposed syntax example:
  
-```
- 
+```rb
 MifidIITransactionReport
   [Report]
   reported daily for T-1
