@@ -246,9 +246,9 @@ Functions take the form:
     Input*
     Output
     Label*
-    Condition*      // scope includes Global elements, Input and Alias that don't use the output
-    Assignment*      // scope includes Global elements, Attributes and Output
-    Post-Condition* // scope includes Global elements, Attributes and Output
+    Condition*     
+    Assignment*
+    Post-Condition*
 ```
  
 where:
@@ -352,14 +352,14 @@ func DayCountFraction: "A description of inputs and outputs for all day count fr
 func ACT_365 specified by DayCountFraction : "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been 'inhereted' from its parent: the func DayCountFraction"
     [attached to DayCountFractionEnum -> ACT_365]
     
-    alias daysInPeriod:
+    label daysInPeriod:
         CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
         
-    operation:
-        result = daysInPeriod / 360
+    assign result:
+        daysInPeriod / 360
 
 func ResolveRateIndex: "The function to ..."
-	inputs:
+    inputs:
         index FloatingRateIndexEnum (1..1)
         
     output:
@@ -385,13 +385,14 @@ Notes on `func FixedAmount`
 - a `label` can be created on `inputs` or `output`
 - a `condition` can only make reference to `label`s that reference `inputs`, whilst `post-condition` can use any `label`
 - the `func` keyword in `label dayCOuntFraction` resolves the function that is attached to the Enum's value.
-- The data-type of this alias is a `function` whose inputs and output are specified by `func DayCountFraction`.
-- The name of the `assign` block should reference only the `output`
-- Validation: check that `DayCountFractionEnum` is `attached to` a `func`.
+- The data-type of `label dayCOuntFraction` is a `function` whose inputs and output are specified by `func DayCountFraction`.
+- The name of the `assign` statement should reference only the `output`
+- `condition`s should only use `labels` that don't reference the `output`
+- Validation: check that `DayCountFractionEnum` is `attached to` a `func`
 
 Notes on `func DayCountFraction` a Function Specification
 
-- `func`s that don't have `operation`s are implicitly Function Specifications, which can be used to specify other funcs.
+- `func`s that don't have `assign`s are implicitly Function Specifications, which can be used to specify other funcs.
 - For all `func`s attached to Day Count Fractions, we specify `func DayCountFraction` to define the expected inputs and outputs.
 - Validation: each Enum type has only a single `func` attached.
 
