@@ -1,4 +1,3 @@
-
 This document describes the desired state for the Rosetta DSL. The primary focus of this document is on the Syntax, with details on Scoping and Validation features captured inside code examples. 
 
 Further Scoping, Validation and Code Generation details to come.
@@ -38,7 +37,7 @@ We start by specifying three root elements: Data, Function and Annotation. For e
 
 Defining Data objects takes the following form:
 
-```rb
+```java
 'data' Name (':' Definition)?
     Annotation*
     Attribute+
@@ -70,7 +69,7 @@ where:
  
 Current:
  
-```rb
+```java
 class Party key <"A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such). ">
    [synonym FpML_5_10, DTCC_11_0, DTCC_9_0 , CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value Party meta id maps 2]
 {
@@ -94,7 +93,7 @@ class Party key <"A class to specify a party, without a qualification as to whet
  
 Proposed:
  
-```rb
+```java
 data Party: "A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such)."
         [keyed]
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0 , CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value Party meta id maps 2]
@@ -124,7 +123,7 @@ data Party: "A class to specify a party, without a qualification as to whether t
 
 Current:
  
-```rb
+```java
 class Contract key <"A class to specify a financial contract object...">
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17 meta id path "trade"]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17, Rosetta_Workbench meta id]
@@ -142,7 +141,7 @@ data rule Contract_hedgingParty <"FpML specifies that there cannot be more than 
 ```
  
 Proposed:
-```rb
+```java
 annotation keyed: "Applies to classes. Indicates when a class can be referred to by other classes via an identifier"
 
 data Contract: "A class to specify a financial contract object..."
@@ -162,7 +161,7 @@ data Contract: "A class to specify a financial contract object..."
 10. Support syntactic sugar to pass all Attributes/Inputs into a _Function_ call when none specified
 
 Current:
-```rb
+```java
 class SecurityValuationModel one of <"The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity.">
 {
     bondValuationModel BondValuationModel (0..1) <"The valuation model when the security is a bond.">;
@@ -186,18 +185,18 @@ choice rule InitialMarginCalculation_choice
 ```
  
 Proposed:
-```rb
+```java
 data SecurityValuationModel: "The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity."
     bondValuationModel BondValuationModel (0..1): "The valuation model when the security is a bond."
     unitContractValuationModel UnitContractValuationModel (0..1): "The valuation model when the security is a unit contract like equity."
     condition: OneOf // when a function is invoked without any arguments, all the arguments in scope i.e. all data attributes
 
 data InitialMarginCalculation: "Defines the initial margin calculation applicable to a single piece of collateral."
-    marginRatio number (0..1) "An element defining ..."
+    marginRatio number (0..1): "An element defining ..."
         [synonym FpML_5_10 value marginRatio]
-    marginRatioThreshold number (0..2) "An element defining a margin ratio threshold..."
+    marginRatioThreshold number (0..2): "An element defining a margin ratio threshold..."
         [synonym FpML_5_10 value marginRatioThreshold]
-    haircut number (0..1) "An element defining a haircut ..."
+    haircut number (0..1): "An element defining a haircut ..."
         [synonym FpML_5_10 value haircut]
         ...
     condition InitialMarginCalculation_choice: "Replaces choice rule InitialMarginCalculation_choice"
@@ -241,7 +240,7 @@ Enum and Record Type examples to follow...
 
 Functions take the form:
 
-```rb
+```java
 'func' Name (':' Definition)?
     Annotation*
     Input*
@@ -284,7 +283,7 @@ where:
  
 Current:
  
-```rb
+```java
 calculation FixedAmount <"2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount...">
 {
     fixedAmount : calculationAmount * fixedRate * dayCountFraction
@@ -322,7 +321,7 @@ function CalculationPeriod( calculationPeriodDates CalculationPeriodDates ) <"..
  
 Proposed:
 
-```rb
+```java
 func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
 	inputs:
         interestRatePayout InterestRatePayout (1..1)
@@ -344,7 +343,6 @@ func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a 
 
 func DayCountFraction: "A description of inputs and outputs for all day count fraction calculations"
     [attached to DayCountFractionEnum]
-    
     inputs:	
 	    interestRatePayout InterestRatePayout (1..1)
 	    
@@ -382,12 +380,13 @@ function CalculationPeriod: "..."
 	output:
 		result CalculationPeriodResult (1..1) 
 ```
- 
-Notes on `func FixedAmount`
 
-- the `func` keyword in `alias dayCOuntFraction` resolves the function that is attached to the Enum's value.
+Notes on `func FixedAmount`
+- a `label` can be created on `inputs` or `output`
+- a `condition` can only make reference to `label`s that reference `inputs`, whilst `post-condition` can use any `label`
+- the `func` keyword in `label dayCOuntFraction` resolves the function that is attached to the Enum's value.
 - The data-type of this alias is a `function` whose inputs and output are specified by `func DayCountFraction`.
-- `alias` keyword is only allowed in the scope of a `func` and should be used to add readability
+- The name of the `assign` block should reference only the `output`
 - Validation: check that `DayCountFractionEnum` is `attached to` a `func`.
 
 Notes on `func DayCountFraction` a Function Specification
@@ -407,12 +406,12 @@ Notes on `func ACT_365` a Function (Implementation) that is specified by a Funct
 2. Replace `alias` with _Functions_
  
 Current:
-```rb
+```java
 alias forwardFX
     ForwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
 ```
 Proposed:
-```rb
+```java
 func ForwardFX:
         [alias]
     inputs:
@@ -435,7 +434,7 @@ Annotations will be a new concept that represents non-core information. For exam
 
 Annotations can be defined in the language or in the grammar. Those defined in the language take the following form:
 
-```rb
+```java
 'annotation' Name Definition?
     Attribute*
 ```
@@ -477,7 +476,7 @@ We recognise that a Rosetta reader and a Rosetta editor may want different views
  
 Everything that is between square brackets is an annotation that provides additional information and can be folded (hidden) in the editor. Taking an example of the data object `Party` from CDM, the example "reader" view should look like the below
  
-```rb
+```java
 Party: "A class to specify a party..."
   - partyId : "The identifier associated with a party, e.g. the 20 digits LEI code."
   - name    : "The party name"
@@ -487,7 +486,7 @@ Party: "A class to specify a party..."
  
 An example of the function `FixedAmount` from CDM in the "reader" view:
  
-```rb
+```java
 FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
     = calculationAmount * fixedRate * dayCountFraction
  
@@ -513,7 +512,7 @@ There are 4 aspects to the report:
 This is the way we currently can define regulatory context.
 We define a regulatoryRegime, mandate and segment and combine them to reference a provision.
  
-```rb
+```java
 regulatoryRegime ESMA_MiFID_I
 regulatoryRegime ESMA_MiFID_II
 regulatoryRegime ESMA_MiFIR
@@ -538,7 +537,7 @@ reportingStandard ISO_20022
  
 Proposed syntax example:
  
-```rb
+```java
 MifidIITransactionReport
   [Report]
   reported daily for T-1
