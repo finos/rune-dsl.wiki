@@ -245,7 +245,7 @@ Functions take the form:
     Annotation*
     Input*
     Output*
-    Label*
+    Alias*
     Condition*      
     Assignment*     
     Post-Condition* 
@@ -260,9 +260,9 @@ where:
  
         'output' ':'
             Attribute
-- Label: used as a bookmark for long Rosetta Paths (ie `Contract -> product -> contractualProduct -> payout -> ... -> amount`) and complex expressions
+- Alias: used as a bookmark for long Rosetta Paths (ie `Contract -> product -> contractualProduct -> payout -> ... -> amount`) and complex expressions
         
-        'label' Name ':' Definition?
+        'alias' Name ':' Definition?
             RosettaExpression
 - Assignment: used to build the output object
 
@@ -329,13 +329,13 @@ func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a 
     output:
         fixedAmount number (1..1)
 
-    label calculationAmount: "The calculation amount as extracted from the interest rate payout"
+    alias calculationAmount: "The calculation amount as extracted from the interest rate payout"
 	    interestRatePayout -> quantity -> notionalSchedule -> notionalStepSchedule -> initialValue
           
-    label fixedRate: "a shortcut from the Interest Rate Payout to the Fixed Rate"
+    alias fixedRate: "a shortcut from the Interest Rate Payout to the Fixed Rate"
         interestRatePayout -> rateSpecification -> fixedRate -> initialValue
 
-    label dayCountFraction: "..."
+    alias dayCountFraction: "..."
         interestRatePayout -> dayCountFraction func
 
     assign-output fixedAmount: "assigns the output 'fixedAmount' with the result of the mathematical operation"
@@ -343,13 +343,13 @@ func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a 
 ```
 
 Notes on `func FixedAmount`
-- the `func` keyword in `label dayCountFraction` resolves the function that is attached to the Enum's value
-- The data-type of `label dayCountFraction`  is  `function` whose inputs and output are specified by `func DayCountFraction` 
-- Scoping: a `label` can be created on `inputs` or `output`
-- Scoping: a `condition` can reference only global elements, inputs and  `label`s based on `inputs`
-- Scoping: a `post-condition` can reference global elements, inputs, the output and any `label`
+- the `func` keyword in `alias dayCountFraction` resolves the function that is attached to the Enum's value
+- The data-type of `alias dayCountFraction`  is  `function` whose inputs and output are specified by `func DayCountFraction` 
+- Scoping: an `alias` can be created on `inputs` or `output`
+- Scoping: a `condition` can reference only global elements, `inputs` and  `alias`'s based on `inputs`
+- Scoping: a `post-condition` can reference global elements, `inputs`, the `output` and any `alias`
 - Scoping: The name of the `assign-output` block should reference only the `output`
-- Scoping: The expression within the `assign-output` can reference global elements, inputs, the output and any `label`
+- Scoping: The expression within the `assign-output` can reference global elements, inputs, the output and any `alias`
 - Validation: `output` is optional in the grammar but is mandatory for `func`s that don't implement other `func`s
 - Validation: when the `func` keyword is used to resolve a Function, check that `DayCountFractionEnum` is `attached to` a `func` and said `func` has at least 1 implementation
 
@@ -363,7 +363,7 @@ func DayCountFraction: "A description of inputs and outputs for all day count fr
 	    result number (1..1)
 
 func ACT_365 implements DayCountFraction : "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been 'inhereted' from its parent: the func DayCountFraction"    
-    label daysInPeriod:
+    alias daysInPeriod:
         CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
         
     assign-output:
@@ -427,7 +427,14 @@ func ForwardFX:
         
     assign-output foreignExchange:
         forwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
+
+// syntactic sugar 
+//
+alias forwardFX
+	ForwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
 ```
+
+
 
 ### Usage
 
