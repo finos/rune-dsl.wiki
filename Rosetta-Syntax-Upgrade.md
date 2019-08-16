@@ -266,7 +266,7 @@ where:
             RosettaExpression
 - Assignment: used to build the output object
 
-        'assign' AttributePath ':' Definition?
+        'assign-output' AttributePath ':' Definition?
             RosettaExpression // Rosetta Expressions do not support assignment operations, hence the 
 - AttributePath refers to a reference to an attributes on a Rosetta element i.e. `Contract -> product -> ... -> quantity`
 - Post-Condition
@@ -338,7 +338,7 @@ func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a 
     label dayCountFraction: "..."
         interestRatePayout -> dayCountFraction func
 
-    assign fixedAmount: "assigns the output 'fixedAmount' with the result of the mathematical operation"
+    assign-output fixedAmount: "assigns the output 'fixedAmount' with the result of the mathematical operation"
         calculationAmount * fixedRate * dayCountFraction( interestRatePayout )
 
 func DayCountFraction: "A description of inputs and outputs for all day count fraction calculations"
@@ -385,7 +385,7 @@ Notes on `func FixedAmount`
 - a `post-condition` can use any `label`
 - the `func` keyword in `label dayCountFraction` resolves the function that is attached to the Enum's value
 - The data-type of this alias is a `function` whose inputs and output are specified by `func DayCountFraction`
-- The name of the `assign` block should reference only the `output`
+- The name of the `assign-output` block should reference only the `output`
 - Validation: when the `func` keyword is used to resolve a Function, check that `DayCountFractionEnum` is `attached to` a `func` and said `func` has at least 1 implementation
 
 Notes on `func DayCountFraction` a Function Specification
