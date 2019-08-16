@@ -207,7 +207,7 @@ data InitialMarginCalculation: "Defines the initial margin calculation applicabl
 //
 func OneOf: "For a set of inputs, checks exactly 1 exists, when used without arguments, takes all object attributes as input."
 	inputs:
-        inputs any (1..*) // data type any does not currently exist
+		inputs any (1..*) // data type any does not currently exist
         
     output:
         result boolean (1..1)
@@ -246,9 +246,9 @@ Functions take the form:
     Input*
     Output
     Label*
-    Condition*     
-    Assignment*
-    Post-Condition*
+    Condition*      // scope includes Global elements, Input and Alias that don't use the output
+    Assignment*      // scope includes Global elements, Attributes and Output
+    Post-Condition* // scope includes Global elements, Attributes and Output
 ```
  
 where:
@@ -349,17 +349,15 @@ func DayCountFraction: "A description of inputs and outputs for all day count fr
     output:	
 	    result number (1..1)
 
-func ACT_365 specified by DayCountFraction : "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been 'inhereted' from its parent: the func DayCountFraction"
-    [attached to DayCountFractionEnum -> ACT_365]
-    
-    label daysInPeriod:
+func ACT_365 implements DayCountFraction : "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been 'inhereted' from its parent: the func DayCountFraction"    
+    alias daysInPeriod:
         CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
         
-    assign result:
-        daysInPeriod / 360
+    operation:
+        result = daysInPeriod / 360
 
 func ResolveRateIndex: "The function to ..."
-    inputs:
+	inputs:
         index FloatingRateIndexEnum (1..1)
         
     output:
@@ -383,27 +381,26 @@ function CalculationPeriod: "..."
 
 Notes on `func FixedAmount`
 - a `label` can be created on `inputs` or `output`
-- a `condition` can only make reference to `label`s that reference `inputs`, whilst `post-condition` can use any `label`
-- the `func` keyword in `label dayCOuntFraction` resolves the function that is attached to the Enum's value.
-- The data-type of `label dayCOuntFraction` is a `function` whose inputs and output are specified by `func DayCountFraction`.
-- The name of the `assign` statement should reference only the `output`
-- `condition`s should only use `labels` that don't reference the `output`
-- Validation: check that `DayCountFractionEnum` is `attached to` a `func`
+- a `condition` when making use of  `label`s can only use those based on `inputs`
+- a `post-condition` can use any `label`
+- the `func` keyword in `label dayCountFraction` resolves the function that is attached to the Enum's value
+- The data-type of this alias is a `function` whose inputs and output are specified by `func DayCountFraction`
+- The name of the `assign` block should reference only the `output`
+- Validation: when the `func` keyword is used to resolve a Function, check that `DayCountFractionEnum` is `attached to` a `func` and said `func` has at least 1 implementation
 
 Notes on `func DayCountFraction` a Function Specification
 
-- `func`s that don't have `assign`s are implicitly Function Specifications, which can be used to specify other funcs.
+- `func`s that don't have `operation`s are implicitly Function Specifications, which can be used to specify other funcs.
 - For all `func`s attached to Day Count Fractions, we specify `func DayCountFraction` to define the expected inputs and outputs.
 - Validation: each Enum type has only a single `func` attached.
 
-Notes on `func ACT_365` a Function (Implementation) that is specified by a Function Specification
+Notes on `func ACT_365` a Function that implements a Function Specification
 
-- `func`s can be `specified by` another `func` (rather, Function Specification)
+- `func`s can `implement` another `func` (more accurately, Function Specification)
 - inputs and the output are taken from the specification. No changing of inputs or outputs allowed.
 - Validation: input and output definitions are not allowed
 - Validation: the func's name needs to be a value from the Enum specified in the annotation of the specification
-- Validation: the func has an 'attached to' annotation that refers to one of the Enum's values
-- Validation: for each enum value, only a single func is attached.
+- Validation: for each enum value, only a single func is attached
 2. Replace `alias` with _Functions_
  
 Current:
