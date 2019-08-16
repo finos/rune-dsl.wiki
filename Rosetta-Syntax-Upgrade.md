@@ -38,7 +38,7 @@ We start by specifying three root elements: Data, Function and Annotation. For e
 Defining Data objects takes the following form:
 
 ```java
-'data' Name (':' Definition)?
+'data' Name ('extends' [Data])? ':' Definition?
     Annotation*
     Attribute+
     Condition*
@@ -241,14 +241,14 @@ Enum and Record Type examples to follow...
 Functions take the form:
 
 ```java
-'func' Name (':' Definition)?
+'func' Name ('implements' [Function])? ':' Definition?
     Annotation*
     Input*
-    Output
+    Output*
     Label*
-    Condition*      // scope includes Global elements, Input and Alias that don't use the output
-    Assignment*      // scope includes Global elements, Attributes and Output
-    Post-Condition* // scope includes Global elements, Attributes and Output
+    Condition*      
+    Assignment*     
+    Post-Condition* 
 ```
  
 where:
@@ -340,7 +340,20 @@ func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a 
 
     assign-output fixedAmount: "assigns the output 'fixedAmount' with the result of the mathematical operation"
         calculationAmount * fixedRate * dayCountFraction( interestRatePayout )
+```
 
+Notes on `func FixedAmount`
+- the `func` keyword in `label dayCountFraction` resolves the function that is attached to the Enum's value
+- The data-type of `label dayCountFraction`  is  `function` whose inputs and output are specified by `func DayCountFraction` 
+- Scoping: a `label` can be created on `inputs` or `output`
+- Scoping: a `condition` can reference only global elements, inputs and  `label`s based on `inputs`
+- Scoping: a `post-condition` can reference global elements, inputs, the output and any `label`
+- Scoping: The name of the `assign-output` block should reference only the `output`
+- Scoping: The expression within the `assign-output` can reference global elements, inputs, the output and any `label`
+- Validation: `output` is optional in the grammar but is mandatory for `func`s that don't implement other `func`s
+- Validation: when the `func` keyword is used to resolve a Function, check that `DayCountFractionEnum` is `attached to` a `func` and said `func` has at least 1 implementation
+
+```java
 func DayCountFraction: "A description of inputs and outputs for all day count fraction calculations"
     [attached to DayCountFractionEnum]
     inputs:	
@@ -350,12 +363,26 @@ func DayCountFraction: "A description of inputs and outputs for all day count fr
 	    result number (1..1)
 
 func ACT_365 implements DayCountFraction : "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been 'inhereted' from its parent: the func DayCountFraction"    
-    alias daysInPeriod:
+    label daysInPeriod:
         CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
         
-    operation:
+    assign-output:
         result = daysInPeriod / 360
+```
 
+Notes on `func DayCountFraction` 
+- The `attached to` Annotation states that this Function is associated with the Enum `DayCountFractionEnum`
+- Implicitly, all implementations of DayCountFraction will be `attached to` values on `DayCountFractionEnum`
+- Validation: each Enum type has only a single `func` attached.
+
+Notes on `func ACT_365`
+- `func`s can `implement` at most 1 other `func`
+- `inputs` and `output` are inherited from the parent with no overriding of inputs or outputs allowed
+- Validation: input and output definitions are not allowed
+- Validation: the `func`'s name needs to be a value from the Enum specified in the annotation of the parent
+- Validation: for each enum value, only a single `func` is attached
+
+```java
 func ResolveRateIndex: "The function to ..."
 	inputs:
         index FloatingRateIndexEnum (1..1)
@@ -378,29 +405,9 @@ function CalculationPeriod: "..."
 	output:
 		result CalculationPeriodResult (1..1) 
 ```
+Note on `CalculationPeriodResult`
+- Where previously we allowed creation of anonymous `classes` in the definition of `function`, now all Data types need to be explicitly defined
 
-Notes on `func FixedAmount`
-- a `label` can be created on `inputs` or `output`
-- a `condition` when making use of  `label`s can only use those based on `inputs`
-- a `post-condition` can use any `label`
-- the `func` keyword in `label dayCountFraction` resolves the function that is attached to the Enum's value
-- The data-type of this alias is a `function` whose inputs and output are specified by `func DayCountFraction`
-- The name of the `assign-output` block should reference only the `output`
-- Validation: when the `func` keyword is used to resolve a Function, check that `DayCountFractionEnum` is `attached to` a `func` and said `func` has at least 1 implementation
-
-Notes on `func DayCountFraction` a Function Specification
-
-- `func`s that don't have `operation`s are implicitly Function Specifications, which can be used to specify other funcs.
-- For all `func`s attached to Day Count Fractions, we specify `func DayCountFraction` to define the expected inputs and outputs.
-- Validation: each Enum type has only a single `func` attached.
-
-Notes on `func ACT_365` a Function that implements a Function Specification
-
-- `func`s can `implement` another `func` (more accurately, Function Specification)
-- inputs and the output are taken from the specification. No changing of inputs or outputs allowed.
-- Validation: input and output definitions are not allowed
-- Validation: the func's name needs to be a value from the Enum specified in the annotation of the specification
-- Validation: for each enum value, only a single func is attached
 2. Replace `alias` with _Functions_
  
 Current:
@@ -418,7 +425,7 @@ func ForwardFX:
     output:
         foreignExchange ForeignExchange (1..1)
         
-    assign foreignExchange:
+    assign-output foreignExchange:
         forwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
 ```
 
