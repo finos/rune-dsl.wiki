@@ -277,9 +277,70 @@ where:
  
 ### Key Actions with Examples:
  
-1. Replace `calculation`, `function` and `spec` with _Functions_. The form of a `spec` is already very similar to the proposed, so no examples here.
-2. Introduce a concept of higher-order functions.
-3. Support resolving and invoking functions based on Enum values.
+1. Migrate `spec` to `func`
+
+Current:
+
+```
+spec NewContractFormationFromExecution <"Function specification to create a fully-formed contract following execution on a contractual product. The contract can optionally reference a further legal agreement (such as a CSA or a Master Confirmation).">:
+	inputs:
+		executionState ExecutionState (1..1)
+		partyA Party (1..1)
+		partyB Party (1..1)
+		legalAgreement LegalAgreement (0..1)
+		
+	output:
+		contractFormation ContractFormation (1..1)
+	
+	pre-condition <"Parties must be different, and match the contractual parties to the legal agreement when those exists, and the parties to the execution when those exist.">:
+		partyA <> partyB;
+		 if legalAgreement exists then
+		 	legalAgreement -> contractualParty contains partyA and
+		 	legalAgreement -> contractualParty contains partyB
+		 else True;
+		 if executionState -> execution -> party exists then 
+		 	executionState -> execution -> party contains partyA and
+		 	executionState -> execution -> party contains partyB
+		 else True;
+		 
+	post-condition <"Before state must be the execution, and the contractual product in the after state must be the underlying product of the contract being formed.">:
+		contractFormation -> before = executionState;
+		
+	post-condition <"When an overlaying legal agreement exists, the contract must reference it.">:
+		if legalAgreement exists then contractFormation -> after -> contract -> documentation -> legalAgreement = legalAgreement else True;
+```
+
+Proposed:
+```
+func NewContractFormationFromExecution: "Function specification to create a fully-formed contract following execution on a contractual product. The contract can optionally reference a further legal agreement (such as a CSA or a Master Confirmation)."
+	inputs:
+		executionState ExecutionState (1..1)
+		partyA Party (1..1)
+		partyB Party (1..1)
+		legalAgreement LegalAgreement (0..1)
+		
+	output:
+		contractFormation ContractFormation (1..1)
+	
+	pre-condition: "Parties must be different, and match the contractual parties to the legal agreement when those exists, and the parties to the execution when those exist."
+		partyA <> partyB;
+		 if legalAgreement exists then
+		 	legalAgreement -> contractualParty contains partyA and
+		 	legalAgreement -> contractualParty contains partyB;
+		 if executionState -> execution -> party exists then 
+		 	executionState -> execution -> party contains partyA and
+		 	executionState -> execution -> party contains partyB;
+		 
+	assign-output contractFormation -> before: "Before state must be the execution, and the contractual product in the after state must be the underlying product of the contract being formed."
+		executionState;
+		
+	assign-output contractFormation -> after -> contract -> documentation -> legalAgreement: "When an overlaying legal agreement exists, the contract must reference it."
+		if legalAgreement exists then legalAgreement;  // implicitly else "nothing"
+```
+
+2. Replace `calculation`, `function` with _Functions_.
+3. Introduce a concept of higher-order functions.
+4. Support resolving and invoking functions based on Enum values.
  
 Current:
  
