@@ -1,3 +1,4 @@
+
 This document describes the desired state for the Rosetta DSL. The primary focus of this document is on the Syntax, with details on Scoping and Validation features captured inside code examples. 
 
 Further Scoping, Validation and Code Generation details to come.
@@ -396,6 +397,66 @@ func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a 
     alias fixedRate: "a shortcut from the Interest Rate Payout to the Fixed Rate"
         interestRatePayout -> rateSpecification -> fixedRate -> initialValue
 
+    alias dayCountFraction: "..."  
+        DayCountFraction( interestRatePayout -> dayCountFraction )
+
+    assign-output fixedAmount: "assigns the output 'fixedAmount' with the result of the mathematical operation"
+        calculationAmount * fixedRate * dayCountFraction
+
+// Defines DayCountFraction function. No assignments, first parameter is a dispatch enum, the second is the context object
+func DayCountFraction: "A description of inputs and outputs for all day count fraction calculations"
+    inputs:
+        dayCountFractionEnum DayCountFractionEnum (1..1)
+        interestRatePayout InterestRatePayout (1..1)
+    output:
+        result number (1..1)
+
+// implements DayCountFraction for enum value ACT_365. 
+// In other words we "preset" dayCountFractionEnum DayCountFractionEnum (1..1) input with a concrete value
+func DayCountFraction(dayCountFractionEnum: DayCountFractionEnum.ACT_365): "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been inhereted from its parent: the func DayCountFraction"
+	alias daysInPeriod:
+		CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
+	assign-output result:
+		daysInPeriod / 360
+
+func ResolveRateIndex: "The function to ..."
+	inputs:
+        index FloatingRateIndexEnum (1..1)
+        
+    output:
+        rate number (1..1)
+
+data CalculationPeriodResult: "..."
+	startDate date (1..1)
+	endDate date  (1..1)
+	daysInPeriod int  (1..1)
+	daysInLeapYearPeriod int  (1..1)
+	isFirstPeriod boolean  (1..1)
+	isLastPeriod boolean  (1..1)
+
+func CalculationPeriod: "..."
+	inputs:
+		calculationPeriodDates CalculationPeriodDates (1..1)
+		
+	output:
+		result CalculationPeriodResult (1..1) 
+```
+
+--- Alternative Proposal (not yet accepted): ---
+```java
+func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
+	inputs:
+        interestRatePayout InterestRatePayout (1..1)
+   
+    output:
+        fixedAmount number (1..1)
+
+    alias calculationAmount: "The calculation amount as extracted from the interest rate payout"
+	    interestRatePayout -> quantity -> notionalSchedule -> notionalStepSchedule -> initialValue
+          
+    alias fixedRate: "a shortcut from the Interest Rate Payout to the Fixed Rate"
+        interestRatePayout -> rateSpecification -> fixedRate -> initialValue
+
     alias dayCountFraction: "..."
         interestRatePayout -> dayCountFraction func
 
@@ -443,31 +504,7 @@ Notes on `func ACT_365`
 - Validation: the `func`'s name needs to be a value from the Enum specified in the annotation of the parent
 - Validation: for each enum value, only a single `func` is attached
 
-```java
-func ResolveRateIndex: "The function to ..."
-	inputs:
-        index FloatingRateIndexEnum (1..1)
-        
-    output:
-        rate number (1..1)
-
-data CalculationPeriodResult: "..."
-	startDate date (1..1)
-	endDate date  (1..1)
-	daysInPeriod int  (1..1)
-	daysInLeapYearPeriod int  (1..1)
-	isFirstPeriod boolean  (1..1)
-	isLastPeriod boolean  (1..1)
-
-function CalculationPeriod: "..."
-	inputs:
-		calculationPeriodDates CalculationPeriodDates (1..1)
-		
-	output:
-		result CalculationPeriodResult (1..1) 
-```
-Note on `CalculationPeriodResult`
-- Where previously we allowed creation of anonymous `classes` in the definition of `function`, now all Data types need to be explicitly defined
+--- End of Alternative proposal --- 
 
 2. Replace `alias` with _Functions_
  
