@@ -427,8 +427,8 @@ func ACT_365 implements DayCountFraction : "An concrete specification of a Day C
     alias daysInPeriod:
         CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
         
-    assign-output:
-        result = daysInPeriod / 360
+    assign-output result:
+        daysInPeriod / 360
 ```
 
 Notes on `func DayCountFraction` 
