@@ -607,9 +607,9 @@ FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed
 ```
   
 
-# DRR Reporting
+# Digital Regulatory Reporting
  
-DDR Reporting is an extension case to core CDM modelling (Products and Events) and will be addressed once the above work has come reached a conclusion. 
+Digital Regulatory Reporting is an extension case to core CDM modelling (Products and Events) and will be addressed once the above work has come reached a conclusion. 
  
 There are 4 aspects to the report:
  
