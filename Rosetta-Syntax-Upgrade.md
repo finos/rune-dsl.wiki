@@ -1,4 +1,5 @@
 
+
 This document describes the desired state for the Rosetta DSL. The primary focus of this document is on the Syntax, with details on Scoping and Validation features captured inside code examples. 
 
 Further Scoping, Validation and Code Generation details to come.
@@ -48,7 +49,7 @@ Defining Data objects takes the following form:
 where:
 - Definition:
 
-        STRING
+        '<' STRING '>'
 - Annotation:
 
         '[' [Annotation] [Attribute] ']'  // square braces represent cross reference to existing Annotation (by Name) and one of its Attributes
@@ -98,13 +99,13 @@ Proposed:
 data Party: "A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such)."
         [keyed]
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0 , CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value Party meta id maps 2]
-    partyId string (1..*): "The identifier associated with a party, e.g. the 20 digits LEI code."
+    partyId string (1..*): <"The identifier associated with a party, e.g. the 20 digits LEI code.">
         [metadata scheme]
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value partyId meta partyIdScheme]
         [synonym DTCC_11_0, DTCC_9_0 value partyId maps 2 meta partyIdScheme]
         [synonym ISDA_Create_1_0 value id]
  
-    name string (0..1): "The party name"
+    name string (0..1): <"The party name">
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17 value partyName meta entityNameScheme]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17 value entityName meta entityNameScheme]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17 value entityName path referenceEntity meta entityNameScheme]
@@ -112,10 +113,10 @@ data Party: "A class to specify a party, without a qualification as to whether t
         [synonym ISDA_Create_1_0 value name]
         [synonym ISDA_Create_1_0 value partyA_name, partyB_name]
  
-   person NaturalPerson (0..*): "The person(s) who might be associated with the party as part of the execution, contract or legal document"
+   person NaturalPerson (0..*): <"The person(s) who might be associated with the party as part of the execution, contract or legal document">
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value person]
  
-   account Account (0..1): "The account that might be associated with the party. At most one account can be specified, as it is expected that this information is used in the context of a contract or legal document where only one account per party can be associated with such object."
+   account Account (0..1): <"The account that might be associated with the party. At most one account can be specified, as it is expected that this information is used in the context of a contract or legal document where only one account per party can be associated with such object.">
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0, ISDA_Create_1_0 value account]
 ```
 
@@ -143,17 +144,17 @@ data rule Contract_hedgingParty <"FpML specifies that there cannot be more than 
  
 Proposed:
 ```java
-annotation keyed: "Applies to classes. Indicates when a class can be referred to by other classes via an identifier"
+annotation keyed: <"Applies to classes. Indicates when a class can be referred to by other classes via an identifier">
 
-data Contract: "A class to specify a financial contract object..."
+data Contract: <"A class to specify a financial contract object...">
         [keyed]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17 meta id path trade]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17, Rosetta_Workbench meta id]
-    contractIdentifier Identifier (1..*): "The identifier(s) that uniquely identify a contract..."
+    contractIdentifier Identifier (1..*): <"The identifier(s) that uniquely identify a contract...">
         [synonym FpML_5_10, CME_SubmissionIRS_1_0 value partyTradeIdentifier path trade.tradeHeader]
-    tradeDate TradeDate (1..1): "The date on which the contract has been executed."
+    tradeDate TradeDate (1..1): <"The date on which the contract has been executed.">
         ...
-    condition Contract_hedgingParty: "FpML specifies that there cannot be more than 2 hedging parties."
+    condition Contract_hedgingParty: <"FpML specifies that there cannot be more than 2 hedging parties.">
          if partyRole -> role = PartyRoleEnum.HedgingParty 
          then partyRole -> role count <= 2
 ```
@@ -187,45 +188,32 @@ choice rule InitialMarginCalculation_choice
  
 Proposed:
 ```java
-data SecurityValuationModel: "The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity."
-    bondValuationModel BondValuationModel (0..1): "The valuation model when the security is a bond."
-    unitContractValuationModel UnitContractValuationModel (0..1): "The valuation model when the security is a unit contract like equity."
-    condition: OneOf // when a function is invoked without any arguments, all the arguments in scope i.e. all data attributes
+data SecurityValuationModel: <"The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity.">
+    bondValuationModel BondValuationModel (0..1): <"The valuation model when the security is a bond.">
+    unitContractValuationModel UnitContractValuationModel (0..1): <"The valuation model when the security is a unit contract like equity.">
+    condition: one of;  // one of - remains a language feature 
+    
 
-data InitialMarginCalculation: "Defines the initial margin calculation applicable to a single piece of collateral."
-    marginRatio number (0..1): "An element defining ..."
+data InitialMarginCalculation: <"Defines the initial margin calculation applicable to a single piece of collateral.">
+    marginRatio number (0..1): <"An element defining ...">
         [synonym FpML_5_10 value marginRatio]
-    marginRatioThreshold number (0..2): "An element defining a margin ratio threshold..."
+    marginRatioThreshold number (0..2): <"An element defining a margin ratio threshold...">
         [synonym FpML_5_10 value marginRatioThreshold]
-    haircut number (0..1): "An element defining a haircut ..."
+    haircut number (0..1): <"An element defining a haircut ...">
         [synonym FpML_5_10 value haircut]
         ...
-    condition InitialMarginCalculation_choice: "Replaces choice rule InitialMarginCalculation_choice"
-	    [validation]
-        RequiredChoice marginRatio, haircut
-
-// See sections below for more on 'func' syntax
-//
-func OneOf: "For a set of inputs, checks exactly 1 exists, when used without arguments, takes all object attributes as input."
-	inputs:
-		inputs any (1..*) // data type any does not currently exist
-        
-    output:
-        result boolean (1..1)
+    condition InitialMarginCalculation_choice_1: <"Replaces choice rule InitialMarginCalculation_choice">
+        RequiredChoice( marginRatio, haircut );
 
 func OptionalChoice: "For the set of inputs, at most 1 exists"
-    inputs:
-	    inputs any (1..*)
-	    
-    output:
-        result boolean (1..1)
+	[validation]
+    inputs: inputs any (1..*)
+    output: result boolean (1..1)
 
 func RequiredChoice: "For the set of  inputs, exactly 1 exists"
-    inputs:
-	    inputs any (1..*)
-	    
-    output:
-        result boolean (1..1)
+	[validation]
+    inputs: inputs any (1..*)
+    output: result boolean (1..1)
 ```
 
 Enum and Record Type examples to follow...
@@ -282,7 +270,7 @@ where:
 
 Current:
 
-```
+```java
 spec NewContractFormationFromExecution <"Function specification to create a fully-formed contract following execution on a contractual product. The contract can optionally reference a further legal agreement (such as a CSA or a Master Confirmation).">:
 	inputs:
 		executionState ExecutionState (1..1)
@@ -312,8 +300,8 @@ spec NewContractFormationFromExecution <"Function specification to create a full
 ```
 
 Proposed:
-```
-func NewContractFormationFromExecution: "Function specification to create a fully-formed contract following execution on a contractual product. The contract can optionally reference a further legal agreement (such as a CSA or a Master Confirmation)."
+```java
+func NewContractFormationFromExecution: <"Function specification to create a fully-formed contract following execution on a contractual product. The contract can optionally reference a further legal agreement (such as a CSA or a Master Confirmation).">
 	inputs:
 		executionState ExecutionState (1..1)
 		partyA Party (1..1)
@@ -323,7 +311,7 @@ func NewContractFormationFromExecution: "Function specification to create a full
 	output:
 		contractFormation ContractFormation (1..1)
 	
-	pre-condition: "Parties must be different, and match the contractual parties to the legal agreement when those exists, and the parties to the execution when those exist."
+	pre-condition: <"Parties must be different, and match the contractual parties to the legal agreement when those exists, and the parties to the execution when those exist.">
 		partyA <> partyB;
 		 if legalAgreement exists then
 		 	legalAgreement -> contractualParty contains partyA and
@@ -332,10 +320,10 @@ func NewContractFormationFromExecution: "Function specification to create a full
 		 	executionState -> execution -> party contains partyA and
 		 	executionState -> execution -> party contains partyB;
 		 
-	assign-output contractFormation -> before: "Before state must be the execution, and the contractual product in the after state must be the underlying product of the contract being formed."
+	assign-output contractFormation -> before: <"Before state must be the execution, and the contractual product in the after state must be the underlying product of the contract being formed.">
 		executionState;
 		
-	assign-output contractFormation -> after -> contract -> documentation -> legalAgreement: "When an overlaying legal agreement exists, the contract must reference it."
+	assign-output contractFormation -> after -> contract -> documentation -> legalAgreement: <"When an overlaying legal agreement exists, the contract must reference it.">
 		if legalAgreement exists then legalAgreement;  // implicitly else "nothing"
 ```
 
@@ -384,49 +372,49 @@ function CalculationPeriod( calculationPeriodDates CalculationPeriodDates ) <"..
 Proposed:
 
 ```java
-func FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
+func FixedAmount: <"2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount...">
 	inputs:
         interestRatePayout InterestRatePayout (1..1)
    
     output:
         fixedAmount number (1..1)
 
-    alias calculationAmount: "The calculation amount as extracted from the interest rate payout"
+    alias calculationAmount: <"The calculation amount as extracted from the interest rate payout">
 	    interestRatePayout -> quantity -> notionalSchedule -> notionalStepSchedule -> initialValue
           
-    alias fixedRate: "a shortcut from the Interest Rate Payout to the Fixed Rate"
+    alias fixedRate: <"a shortcut from the Interest Rate Payout to the Fixed Rate">
         interestRatePayout -> rateSpecification -> fixedRate -> initialValue
 
     alias dayCountFraction: "..."  
-        DayCountFraction( interestRatePayout -> dayCountFraction )
+        DayCountFraction( interestRatePayout, interestRatePayout -> dayCountFraction )
 
-    assign-output fixedAmount: "assigns the output 'fixedAmount' with the result of the mathematical operation"
+    assign-output fixedAmount: <"assigns the output 'fixedAmount' with the result of the mathematical operation">
         calculationAmount * fixedRate * dayCountFraction
 
 // Defines DayCountFraction function. No assignments, first parameter is a dispatch enum, the second is the context object
-func DayCountFraction: "A description of inputs and outputs for all day count fraction calculations"
+//
+func DayCountFraction: <"A description of inputs and outputs for all day count fraction calculations">
     inputs:
-        dayCountFractionEnum DayCountFractionEnum (1..1)
         interestRatePayout InterestRatePayout (1..1)
+        dayCountFractionEnum DayCountFractionEnum (1..1)
+        
     output:
         result number (1..1)
 
 // implements DayCountFraction for enum value ACT_365. 
 // In other words we "preset" dayCountFractionEnum DayCountFractionEnum (1..1) input with a concrete value
-func DayCountFraction(dayCountFractionEnum: DayCountFractionEnum.ACT_365): "An concrete specification of a Day Count Fraction calculation, where both inputs and output have been inhereted from its parent: the func DayCountFraction"
+//
+func DayCountFraction(dayCountFractionEnum: DayCountFractionEnum.ACT_365): <"An concrete specification of a Day Count Fraction calculation, where both inputs and output have been inhereted from its parent: the func DayCountFraction">
 	alias daysInPeriod:
 		CalculationPeriod( interestRatePayout -> calculationPeriodDates ) -> daysInPeriod
 	assign-output result:
 		daysInPeriod / 360
 
-func ResolveRateIndex: "The function to ..."
-	inputs:
-        index FloatingRateIndexEnum (1..1)
-        
-    output:
-        rate number (1..1)
+func ResolveRateIndex: <"The function to ...">
+	inputs: index FloatingRateIndexEnum (1..1)
+    output: rate number (1..1)
 
-data CalculationPeriodResult: "..."
+data CalculationPeriodResult: <"...">
 	startDate date (1..1)
 	endDate date  (1..1)
 	daysInPeriod int  (1..1)
@@ -434,12 +422,9 @@ data CalculationPeriodResult: "..."
 	isFirstPeriod boolean  (1..1)
 	isLastPeriod boolean  (1..1)
 
-func CalculationPeriod: "..."
-	inputs:
-		calculationPeriodDates CalculationPeriodDates (1..1)
-		
-	output:
-		result CalculationPeriodResult (1..1) 
+func CalculationPeriod: <"...">
+	inputs: calculationPeriodDates CalculationPeriodDates (1..1)
+	output: result CalculationPeriodResult (1..1) 
 ```
 
 --- Alternative Proposal (not yet accepted): ---
@@ -517,16 +502,11 @@ Proposed:
 ```java
 func ForwardFX:
         [alias]
-    inputs:
-        forwardPayout ForwardPayout (1..1)
-        
-    output:
-        foreignExchange ForeignExchange (1..1)
-        
-    assign-output foreignExchange:
-        forwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
+    inputs: forwardPayout ForwardPayout (1..1)
+    output: foreignExchange ForeignExchange (1..1)
+    assign-output foreignExchange: forwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
 
-// syntactic sugar 
+// support for syntactic sugar?
 //
 alias forwardFX
 	ForwardPayout -> underlier -> singleUnderlier -> underlyingProduct -> foreignExchange
@@ -586,16 +566,55 @@ We recognise that a Rosetta reader and a Rosetta editor may want different views
  
 Everything that is between square brackets is an annotation that provides additional information and can be folded (hidden) in the editor. Taking an example of the data object `Party` from CDM, the example "reader" view should look like the below
  
+ Before:
+ 
+```java
+ class Party key <"A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such). ">
+   [synonym FpML_5_10, DTCC_11_0, DTCC_9_0 , CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value Party meta id maps 2]
+{
+   partyId string (1..*) scheme <"The identifier associated with a party, e.g. the 20 digits LEI code.">;
+      [synonym FpML_5_10, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value partyId meta partyIdScheme]
+      [synonym DTCC_11_0, DTCC_9_0 value partyId maps 2 meta partyIdScheme]
+      [synonym ISDA_Create_1_0 value id]
+   name string (0..1) scheme <"The party name.">;
+      [synonym FpML_5_10, CME_SubmissionIRS_1_0, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17 value partyName meta entityNameScheme]
+      [synonym FpML_5_10, CME_SubmissionIRS_1_0, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17 value entityName meta entityNameScheme]
+      [synonym FpML_5_10, CME_SubmissionIRS_1_0, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17 value entityName path "referenceEntity" meta entityNameScheme]
+      [synonym CME_SubmissionIRS_1_0 value SID path "Hdr"]
+      [synonym ISDA_Create_1_0 value name]
+      [synonym ISDA_Create_1_0 value partyA_name, partyB_name]
+   person NaturalPerson (0..*) <"The person(s) who might be associated with the party as part of the execution, contract or legal document.">;
+      [synonym FpML_5_10, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value person]
+   account Account (0..1) <"The account that might be associated with the party. At most one account can be specified, as it is expected that this information is used in the context of a contract or legal document where only one account per party can be associated with such object.">;
+      [synonym FpML_5_10, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0, ISDA_Create_1_0 value account]
+}
+```
+
+Proposed
 ```java
 Party: "A class to specify a party..."
   - partyId : "The identifier associated with a party, e.g. the 20 digits LEI code."
   - name    : "The party name"
   - person  : "The person(s) who might be associated with the party as part of the execution, contract or legal document"
   - account : "The account that might be associated with the party. At most one account can be specified, as it is expected that this information is used in the context of a contract or legal document where only one account per party can be associated with such object."
+  - 
 ```
  
 An example of the function `FixedAmount` from CDM in the "reader" view:
- 
+
+Current:
+```java
+calculation FixedAmount <"2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount...">
+{
+    fixedAmount : calculationAmount * fixedRate * dayCountFraction
+    
+    where
+        calculationAmount   : InterestRatePayout -> quantity -> notionalSchedule -> notionalStepSchedule -> initialValue
+        fixedRate           : InterestRatePayout -> rateSpecification -> fixedRate -> initialValue
+        dayCountFraction    : InterestRatePayout -> dayCountFraction
+}
+```
+Proposed
 ```java
 FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed Amount..."
     = calculationAmount * fixedRate * dayCountFraction
@@ -604,6 +623,16 @@ FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed
         calculationAmount:  "The quantity or notional used to compute the Fixed Amount."
         fixedRate:          "The observed rate."
         dayCountFraction:   "The Day Count Convention used to count the number of days within a period."
+```
+
+An example of how `choice rule`s in "reader" view
+```java
+data InitialMarginCalculation: <"Defines the initial margin calculation applicable to a single piece of collateral.">
+ - marginRatio: <"An element defining ...">
+ - marginRatioThreshold: <"An element defining a margin ratio threshold...">
+ - haircut: <"An element defining a haircut ...">
+ - InitialMarginCalculation_choice: <"Replaces choice rule InitialMarginCalculation_choice">
+        RequiredChoice between marginRatio and haircut
 ```
   
 
