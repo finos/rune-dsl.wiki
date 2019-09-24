@@ -9,7 +9,7 @@ Further Scoping, Validation and Code Generation details to come.
 As part of on-going improvement and to facilitate the opening of CDM contributions to the community, we will implement a number of changes to the Rosetta DSL that will make reading and writing easier. Further, simplifications to the meta-model - the Ecore - should make external Code Generator contributions easier.
  
 Current Rosetta DSL concepts:
-- Data (classes, enums, basic types, record types)
+- Type (classes, enums, basic types, record types)
 - Synonym (mappings, conditionals, custom)
 - Validation (choice rules, data rules)
 - Calculation (calculation, functions)
@@ -17,13 +17,13 @@ Current Rosetta DSL concepts:
 - Regulatory Rule
 
 # Goal 
-In essence, we see two object types in Rosetta: _Data_ and _Functions_, and we wish to simplify the Rosetta DSL to reflect this simplification.
+In essence, we see every model being made up of _Types_ and _Functions_, and we wish to simplify the Rosetta DSL to reflect this.
 
 The reduced number of objects in Ecore as well as fewer Grammar Rules will support greater reuse of Scoping, Validation and Code Generation features.
  
 Below is a summary of changes to achieve this goal:
-1. Define consistent syntax (with respect to colon, semi-colons, braces, comments, definitions) between _Data_ and _Functions_ 
-1. Replace `class`, `enum` and `record type` with _Data_
+1. Define consistent syntax (with respect to colon, semi-colons, braces, comments, definitions) between _Types_ and _Functions_ 
+1. Replace `class`, `enum` and `record type` with _Types_
 1. Replace `calculation`, `function`, `alias` and `spec` with _Functions_
 1. Reuse consistent _Function_ syntax for `data rule`, `choice rule`, `one of` and `alias`
 1. Support different views for DSL Readers vs. DSL Writers
@@ -33,14 +33,14 @@ Below is a summary of changes to achieve this goal:
 
 The anatomy of Rosetta concepts are generally described using Extended Backus–Naur form and describes the Grammar Rules that governs the syntax.
 
-We start by specifying three root elements: Data, Function and Annotation. For each root element, we state its form, then as list of tasks to migrate from the current syntax to the proposed along with examples of current vs. proposed.
+We start by specifying three root elements: Types, Function and Annotation. For each root element, we state its form, then as list of tasks to migrate from the current syntax to the proposed along with examples of current vs. proposed.
 
-## Data (replaces `class`, `enums` and `record type`)
+## Types (replaces `class`, `enums` and `record type`)
 
-Defining Data objects takes the following form:
+Defining a Type objects takes the following form:
 
 ```java
-'data' Name ('extends' [Data])? ':' Definition?
+'type' Name ('extends' [Type])? ':' Definition?
     Annotation*
     Attribute+
     Condition*
@@ -64,7 +64,7 @@ where:
             RosettaExpression+
 
 ### Key Tasks with Examples:
-1. Replace `class`, `enum` and `record type` with _Data_
+1. Replace `class`, `enum` and `record type` with _Type_
 1. Remove semi-colon at end of each attribute
 1. Remove angle-brackets in Definitions
 1. Remove quotes in synonym paths and enum synonyms, use a single Grammar tree to represent Synonyms
@@ -96,7 +96,7 @@ class Party key <"A class to specify a party, without a qualification as to whet
 Proposed:
  
 ```java
-data Party: "A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such)."
+type Party: "A class to specify a party, without a qualification as to whether this party is a legal entity or a natural person, although the model provides the ability to associate a person (or set of persons) to a party, which use case would imply that such party would be a legal entity (even if not formally specified as such)."
         [keyed]
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0 , CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0 value Party meta id maps 2]
     partyId string (1..*): <"The identifier associated with a party, e.g. the 20 digits LEI code.">
@@ -120,7 +120,7 @@ data Party: "A class to specify a party, without a qualification as to whether t
         [synonym FpML_5_10, DTCC_11_0, DTCC_9_0, CME_ClearedConfirm_1_17, CME_SubmissionIRS_1_0, ISDA_Create_1_0 value account]
 ```
 
-6. Move `data rule` into `condition` expression blocks inside Data-Body
+6. Move `data rule` into `condition` expression blocks inside Type-Body
 7. Support optional `else` block in `if` expression
 
 Current:
@@ -146,7 +146,7 @@ Proposed:
 ```java
 annotation keyed: <"Applies to classes. Indicates when a class can be referred to by other classes via an identifier">
 
-data Contract: <"A class to specify a financial contract object...">
+type Contract: <"A class to specify a financial contract object...">
         [keyed]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17 meta id path trade]
         [synonym FpML_5_10, CME_SubmissionIRS_1_0, CME_ClearedConfirm_1_17, Rosetta_Workbench meta id]
@@ -159,7 +159,7 @@ data Contract: <"A class to specify a financial contract object...">
          then partyRole -> role count <= 2
 ```
 
-8. Move `choice rule` into `condition` expression blocks inside Data-Body
+8. Move `choice rule` into `condition` expression blocks inside Type-Body
 10. Support syntactic sugar to pass all Attributes/Inputs into a _Function_ call when none specified
 
 Current:
@@ -188,13 +188,13 @@ choice rule InitialMarginCalculation_choice
  
 Proposed:
 ```java
-data SecurityValuationModel: <"The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity.">
+type SecurityValuationModel: <"The security valuation model choice, which can either be based on nominal amount as for a bond, or on the number of contract units as for equity.">
     bondValuationModel BondValuationModel (0..1): <"The valuation model when the security is a bond.">
     unitContractValuationModel UnitContractValuationModel (0..1): <"The valuation model when the security is a unit contract like equity.">
     condition: one of;  // one of - remains a language feature 
     
 
-data InitialMarginCalculation: <"Defines the initial margin calculation applicable to a single piece of collateral.">
+type InitialMarginCalculation: <"Defines the initial margin calculation applicable to a single piece of collateral.">
     marginRatio number (0..1): <"An element defining ...">
         [synonym FpML_5_10 value marginRatio]
     marginRatioThreshold number (0..2): <"An element defining a margin ratio threshold...">
@@ -414,7 +414,7 @@ func ResolveRateIndex: <"The function to ...">
 	inputs: index FloatingRateIndexEnum (1..1)
     output: rate number (1..1)
 
-data CalculationPeriodResult: <"...">
+type CalculationPeriodResult: <"...">
 	startDate date (1..1)
 	endDate date  (1..1)
 	daysInPeriod int  (1..1)
@@ -520,7 +520,7 @@ Any _Function_ invocation must be done by a Client, where a Client is someone or
 
 ## Annotation (replaces metadata, reference, scheme, key, synonym)
  
-Annotations will be a new concept that represents non-core information. For example, the mandatory parts of _Data_ are its name and attributes, therefore all other descriptors should be placed inside annotations. For Attributes, the name, type and cardinality are mandatory and so synonyms are represented in annotations.
+Annotations will be a new concept that represents non-core information. For example, the mandatory parts of _Types_ are its name and attributes, therefore all other descriptors should be placed inside annotations. For Attributes, the name, type and cardinality are mandatory and so synonyms are represented in annotations.
 
 Annotations can be defined in the language or in the grammar. Those defined in the language take the following form:
 
@@ -541,7 +541,7 @@ Annotation usage take the following forms:
             scheme string (0..1)
             reference string (0..1)
         
-        data Party: "..."
+        type Party: "..."
             partyId string (1..*): "..."
                 [metadata scheme]
          
@@ -549,14 +549,14 @@ Annotation usage take the following forms:
  
         annotation keyed: "Indicates whether an object should support storage of a `global key`"
         
-        data Party: "..."
+        type Party: "..."
             [keyed]
             partyId string (1..*): "..."
             name string (0..1): "..."
        
 3. Structured Annotation - where the strucutre of the annotation is defined in grammar
  
-        data Party: "..."
+        type Party: "..."
             partyId string (1..*): "..."
                 [synonym FpML_5_10 value partyId meta partyIdScheme]  // re-uses existing synonym grammar rules
 
@@ -564,7 +564,7 @@ Annotation usage take the following forms:
  
 We recognise that a Rosetta reader and a Rosetta editor may want different views of the DSL and so we wish to support in Rosetta Core the ability to switch between "views". When writing Rosetta, the writer needs to be specific about type and cardinality, i.e. when passing object references into functions or nesting function calls.
  
-Everything that is between square brackets is an annotation that provides additional information and can be folded (hidden) in the editor. Taking an example of the data object `Party` from CDM, the example "reader" view should look like the below
+Everything that is between square brackets is an annotation that provides additional information and can be folded (hidden) in the editor. Taking an example of the data type `Party` from CDM, the example "reader" view should look like the below
  
  Before:
  
@@ -627,7 +627,7 @@ FixedAmount: "2006 ISDA Definition Article 5 Section 5.1. Calculation of a Fixed
 
 An example of how `choice rule`s in "reader" view
 ```java
-data InitialMarginCalculation: <"Defines the initial margin calculation applicable to a single piece of collateral.">
+type InitialMarginCalculation: <"Defines the initial margin calculation applicable to a single piece of collateral.">
  - marginRatio: <"An element defining ...">
  - marginRatioThreshold: <"An element defining a margin ratio threshold...">
  - haircut: <"An element defining a haircut ...">
