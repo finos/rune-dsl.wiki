@@ -16,7 +16,8 @@ We only need to support 1 option which we select will be based on ease of editin
 likewise the optional things like "" around strings we can decide on based on ease of editing/parsing
 
 Proposal
-``
+`wht
+`
 --- # only required if you have multiple documents in one file
 - !!org.isda.cdm.Party # The top level objects in a document must be tagged with their type
   &party1
