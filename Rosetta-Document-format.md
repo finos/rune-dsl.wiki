@@ -30,4 +30,4 @@ Proposal
   party: *party1
   # other fields
 ...
-``
+`
