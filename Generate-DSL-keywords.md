@@ -1,5 +1,3 @@
-# Generate list of DSL keywords
-
 ## Get the code
 
 Need to add module `com.regnosys.rosetta.web` and update file `GenerateRosetta.mwe2`, which has been done on this `rosetta-dsl` branch:
