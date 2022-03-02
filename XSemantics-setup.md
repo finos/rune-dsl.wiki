@@ -8,7 +8,8 @@ Note: the official [Getting Started](http://xsemantics.sourceforge.net/xsemantic
 - Go to Help > Install New Software...
 - In 'Work with' fill in <https://download.eclipse.org/xsemantics/milestones/>. (note: this site is different than what is mentioned in the getting started guide)
 - Install the appropriate version of XSemantics based on the version of XText that you're using.
-Next steps should only be performed once. Note that, after the change, everyone working on the project should reload their target platform.
+
+Next steps should only be performed once. Note that, after the change, **everyone working on the project should reload their target platform.**
 
 ### Step 2: adding XSemantics to the target platform
 This step is to make sure that Eclipse can resolve the runtime dependency on XSemantics, which we will add in the next step.
