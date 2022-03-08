@@ -1,6 +1,7 @@
-# Roadmap 
 
 This page outlines specific features and fixes that are scheduled or planned for given releases. The 3-month roadmaps that outlines focus areas of work can be viewed for.
+
+The roadmap is defined by recommendations proposed in the thesis [Formalizing a Modelling Language for the Financial Industry](https://github.com/SimonCockx/nouga/blob/83345efb35d50dab8674040e3aad4663c2c55208/thesis/final-digital.pdf) by Simon Cockx.
 
 ## Current
 
