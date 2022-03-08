@@ -38,7 +38,7 @@ func MulOrDiv:
     else
       a / b
 ```
-By combining the wide variety of available expressions, our users can effectively specify any kind of functionality. However, making mistakes is part of being human, so sometimes we might write expressions that does not make sense, especially when working on a large project. For example, suppose that by accident we would have copied over the comparison `< 10` to the second operation: `if a + b then a * b < 10 else a / b`. For our condition, `a + b`, we expect a boolean value, but we get an integer, and for the result we expect a number, but we return the boolean value `a * b < 10` instead.
+By combining the wide variety of available expressions, our users can effectively specify any kind of functionality. However, making mistakes is part of being human, so sometimes we might write expressions that do not make sense, especially when working on a large project. For example, suppose that by accident we would have copied over the comparison `< 10` to the second operation: `if a + b then a * b < 10 else a / b`. For our condition, `a + b`, we expect a boolean value, but we get an integer, and for the result we expect a number, but we return the boolean value `a * b < 10` instead.
 
 Luckily, our system automatically validates any Rosetta code and provides immediate and direct feedback to our users when making such a mistake. In this way the user is made aware of the problem and they can resolve the issue.
 
