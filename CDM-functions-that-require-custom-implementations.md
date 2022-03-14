@@ -75,10 +75,10 @@ func PopOffDateList:
 
 # Attribute metadata (scheme, key, reference)
 
-# UpdateAmountForEachQuantity
+## UpdateAmountForEachQuantity
 
 
-# UpdateAmountForEachMatchingQuantity
+## UpdateAmountForEachMatchingQuantity
 
 // Require DSL changes to prevent overwriting of reference metadata  (not supported in DSL)
 		
