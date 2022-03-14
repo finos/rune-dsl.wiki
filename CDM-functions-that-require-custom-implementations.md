@@ -4,6 +4,16 @@
 
 // Requires DSL get-item(index)
 
+`
+func VectorOperation:
+    inputs:
+        arithmeticOp ArithmeticOperationEnum (1..1)
+        left number (0..*)
+        right number (0..*)
+    output:
+        result number (0..*)
+`
+
 ## VectorGrowthOperation
 
 // Requires DSL get-item(index)
