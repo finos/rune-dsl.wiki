@@ -4,7 +4,7 @@
 
 // Requires DSL get-item(index)
 
-`
+```
 func VectorOperation:
     inputs:
         arithmeticOp ArithmeticOperationEnum (1..1)
@@ -12,7 +12,7 @@ func VectorOperation:
         right number (0..*)
     output:
         result number (0..*)
-`
+```
 
 ## VectorGrowthOperation
 
