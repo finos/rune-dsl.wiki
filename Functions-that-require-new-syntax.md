@@ -1,0 +1,1 @@
+# Functions that require new syntax
