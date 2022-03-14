@@ -116,5 +116,7 @@ func PopOffDateList:
 # Provide external data
 
 // Data providers (external data)
-bind(BusinessCenterHolidays.class).to(bindBusinessCenterHolidays()).asEagerSingleton();
-bind(IndexValueObservation.class).to(bindIndexValueObservation()).asEagerSingleton();
+
+## BusinessCenterHolidays
+
+## IndexValueObservation
