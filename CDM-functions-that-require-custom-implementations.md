@@ -2,6 +2,8 @@
 
 ## VectorOperation
 
+Generates a result vector by applying the supplied arithmetic operation to each element of the supplied left and right vectors in turn.  i.e. result[n] = left[n] <op> right[n], where <op> is the arithmetic operation defined by ArithmeticOperationEnum.
+
 // Requires DSL get-item(index)
 
 ```
@@ -16,7 +18,18 @@ func VectorOperation:
 
 ## VectorGrowthOperation
 
+Generates a result vector by starting with the supplied base value (typically 1), and then multiplying it in turn by each growth factor, which is typically a number just above 1. For instance, a growth factor of 1.1 represents a 10% increase, and 0.9 a 10% decrease. The results will show the successive results of applying the successive growth factors, with the first value of the list being the supplied baseValue, and final value of the results list being the product of all of the supplied values.  i.e. result[1] = baseValue * factor[1], result[n] = result[n-1] * factor[n]. The resulting list will have the one more element than the supplied list of factors.
+
 // Requires DSL get-item(index)
+
+```
+func VectorGrowthOperation:
+    inputs:
+        baseValue number (1..1)
+        factor number (0..*)
+    output:
+        result number (0..*)
+```
 
 # Access list items by index / prev item / next item
 
@@ -24,9 +37,27 @@ func VectorOperation:
 
 // Requires DSL get-item(index)
 
+```
+func SelectScheduleStep:
+    inputs:
+        steps Step (0..*)
+        stepNo int (1..1)
+    output:
+        step Step (0..1)
+```
+
 ## SelectNonNegativeScheduleStep
 
 // Requires DSL get-item(index)
+
+```
+func SelectNonNegativeScheduleStep: 
+    inputs:
+        schedule NonNegativeStepSchedule (1..1)
+        stepNo int (1..1)
+    output:
+        step NonNegativeStep (0..1)
+```
 
 # Remove list item
 
