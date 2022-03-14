@@ -65,11 +65,22 @@ func SelectNonNegativeScheduleStep:
 
 // Requires DSL remove-item(index)
 
+```
+func PopOffDateList:
+    inputs:
+        dates date (0..*)
+    output:
+        newList date (0..*)
+```
+
 # Attribute metadata (scheme, key, reference)
 
-		// Require DSL changes to prevent overwriting of reference metadata  (not supported in DSL)
-//		bind(UpdateAmountForEachQuantity.class).to(bindUpdateAmountForEachQuantity());
-		bind(UpdateAmountForEachMatchingQuantity.class).to(bindUpdateAmountForEachMatchingQuantity());
+# UpdateAmountForEachQuantity
+
+
+# UpdateAmountForEachMatchingQuantity
+
+// Require DSL changes to prevent overwriting of reference metadata  (not supported in DSL)
 		
 ## FpmlIrd8
 
@@ -77,22 +88,30 @@ func SelectNonNegativeScheduleStep:
 
 # Decimal Rounding
 
-// Rounding (not supported in DSL)
-bind(RoundToNearest.class).to(bindRoundToNearest());
-bind(RoundToPrecision.class).to(bindRoundToPrecision());
+## RoundToNearest
+
+## RoundToPrecision
 
 # Date
 
-		// Date functions (not supported in DSL)
-		bind(Now.class).to(bindNow());
-		bind(Today.class).to(bindToday());
-		bind(AddDays.class).to(bindAddDays());
-		bind(CalculationPeriodRange.class).to(bindCalculationPeriodRange());
-		bind(DateDifference.class).to(bindDateDifference());
-		bind(LeapYearDateDifference.class).to(bindLeapYearDateDiff());
-		bind(DayOfWeek.class).to(bindDayOfWeek());
-		bind(CalculationPeriod.class).to(bindCalculationPeriod());
-		bind(CalculationPeriods.class).to (bindCalculationPeriods());
+## Now
+
+## Today
+
+## AddDays
+
+## CalculationPeriodRange
+
+## DateDifference
+
+## LeapYearDateDifference
+
+## DayOfWeek
+
+## CalculationPeriod
+
+## CalculationPeriods
+
 
 # Provide external data
 
