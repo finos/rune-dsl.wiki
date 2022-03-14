@@ -1,0 +1,23 @@
+# Discussions on the type system
+
+Sometimes it is not immediately clear whether we should allow or disallow a kind of expression. Such cases are discussed here.
+
+## Comparison operators `<`, `<=`, `>`, `>=`
+
+Should these cases be allowed or disallowed?
+
+- `1 < 2` => allowed (standard use)
+- `[1, 2, 3] < 4` => disallowed (use `all` or `any`)
+- `[1, 2, 3] < [4, 5]` => disallowed (makes no sense)
+- `[1, 2, 3] < [4, 5, 6]` => disallowed (in principle we could compare them pairwise, but as far as we know, there is no use case for that)
+- `1 all < 2` => allowed (although it is not different from `1 < 2`)
+- `[1, 2, 3] all < 2` => allowed (standard use)
+- `[]`
+
+## Comparing `date`, `zonedDateTime` and `time`
+
+Should values of all of these types be comparable with `=` and `<`? => yes (same rules as discussed for numbers in previous section apply)
+
+Should they be allowed to be mixed (e.g., comparing a `date` with a `zonedDateTime`, or a `date` with a `time`)? => no (there is no good way to compare them; users should explicitly convert between them, e.g., by adding a time zone to a `date` object)
+
+
