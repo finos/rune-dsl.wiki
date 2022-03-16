@@ -31,35 +31,7 @@ func VectorGrowthOperation:
         result number (0..*)
 ```
 
-# Access list items by index / prev item / next item
-
-## SelectScheduleStep
-
-// Requires DSL get-item(index)
-
-```
-func SelectScheduleStep:
-    inputs:
-        steps Step (0..*)
-        stepNo int (1..1)
-    output:
-        step Step (0..1)
-```
-
-## SelectNonNegativeScheduleStep
-
-// Requires DSL get-item(index)
-
-```
-func SelectNonNegativeScheduleStep: 
-    inputs:
-        schedule NonNegativeStepSchedule (1..1)
-        stepNo int (1..1)
-    output:
-        step NonNegativeStep (0..1)
-```
-
-# Remove list item
+# Remove list item by index / prev item / next item
 
 ## PopOffDateList
 
