@@ -9,7 +9,7 @@ Should these cases be allowed or disallowed?
 - `1 < 2` => allowed (standard use)
 - `[1, 2, 3] < 4` => disallowed (use `all` or `any`)
 - `[1, 2, 3] < [4, 5]` => disallowed (makes no sense)
-- `[1, 2, 3] < [4, 5, 6]` => disallowed (in principle we could compare them pairwise, but as far as we know, there is no use case for that)
+- `[1, 2, 3] < [4, 5, 6]` => disallowed (in principle we could compare them pairwise, but as far as we know, there is no use case for that. Furthermore, allowing this would prove difficult for expressions that return a list with undetermined length, e.g., comparing a list with constraint (1..3) with another with constraint (3..5))
 - `1 all < 2` => allowed (although it is not different from `1 < 2`)
 - `[1, 2, 3] all < 2` => allowed (standard use)
 - `2 all > [1, 2, 3]` => disallowed (see section [Operators with `all` and `any`](#Operators-with-all-and-any))
