@@ -49,8 +49,28 @@ func PopOffDateList:
 
 ## UpdateAmountForEachQuantity
 
+```
+func UpdateAmountForEachQuantity: <"Updates all quantities on each price quantity with the new amount.">
+    inputs:
+        priceQuantity PriceQuantity (0..*) <"List of price quantities to update.">
+        amount number (1..1) <"The new amount.">
+    output:
+        updatedPriceQuantity PriceQuantity (0..*) <"List of price quantities with all quantity amounts updated.">
+```
 
 ## UpdateAmountForEachMatchingQuantity
+
+```
+func UpdateAmountForEachMatchingQuantity: <"Updates any quantity from the list of new quantities if the unit of amount matches.">
+    inputs:
+        priceQuantity PriceQuantity (1..*) <"List of price quantities to update.">
+        change PriceQuantity (1..*)
+        direction QuantityChangeDirectionEnum (1..1)
+    output:
+        updatedPriceQuantity PriceQuantity (1..*) <"List of price quantities with quantity amounts updated.">
+
+    condition: direction <> QuantityChangeDirectionEnum -> Increase
+```
 
 // Require DSL changes to prevent overwriting of reference metadata  (not supported in DSL)
 		
@@ -58,17 +78,60 @@ func PopOffDateList:
 
 // Access to reference metadata (not supported in DSL)
 
+```
+func FpmlIrd8: <"FpML validation rule ird-8 - If the same party is specified as the payer and receiver, then different accounts must be specified.">
+    inputs:
+        tradableProduct TradableProduct (1..1)
+        accounts Account (0..*)
+    output:
+        success boolean (1..1) <"Validation result">
+```
+
 # Decimal Rounding
 
 ## RoundToNearest
 
+```
+func RoundToNearest:
+    inputs:
+        value number (1..1)
+        nearest number (1..1)
+        roundingMode RoundingModeEnum (1..1)
+    output:
+        roundedValue number (1..1)
+    
+    condition: nearest > 0
+```
+
 ## RoundToPrecision
+
+```
+func RoundToPrecision: <"Round a rate to the supplied precision, using the supplied rounding direction">
+    inputs:
+        value number (1..1) <"The original (unrounded) number.">
+        precision int (1..1) <"The number of decimal digits of precision.">
+        roundingMode RoundingDirectionEnum (1..1) <"The method of rounding (up/down/nearest).">
+    output:
+        roundedValue number (1..1) <"The value to the desired precision">
+
+    condition: precision >= 0
+```
 
 # Date
 
 ## Now
 
+```
+func Now: <"Current date time.">
+    output: now zonedDateTime (1..1)
+```
+
 ## Today
+
+```
+func Today: <"Current date.">
+    output: today date (1..1)
+```
 
 ## AddDays
 
