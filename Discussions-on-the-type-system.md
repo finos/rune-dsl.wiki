@@ -1,6 +1,6 @@
 # Discussions on the type system
 
-Sometimes it is not immediately clear whether we should allow or disallow a kind of expression. Such cases are discussed here.
+Sometimes it is not immediately clear whether we should allow or disallow a kind of expression. Such cases are discussed here. Feedback is very welcome.
 
 ## Comparison operators `<`, `<=`, `>`, `>=`
 
