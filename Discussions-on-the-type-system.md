@@ -22,6 +22,6 @@ Should they be allowed to be mixed (e.g., comparing a `date` with a `zonedDateTi
 
 ## Operators with `all` and `any`
 
-When using the prefixes `all` and `any` with operators such as `=`, `<>` and `>=`, one of the arguments should be a single value. In principle, this could be either the left or the right operand, but I think it is better to have a consistent position for the single item, e.g.,
+When using the prefixes `all` and `any` with operators such as `=`, `<>` and `>=`, one of the arguments should be a single value. In principle, this could be either the left or the right operand, but I think it is better to have a consistent position for the single item, i.e., by always forcing the right operand to be singular. E.g.,
 - this is allowed: `[1, 2, 3] all < 2`
 - this is disallowed: `2 all > [1, 2, 3]`
