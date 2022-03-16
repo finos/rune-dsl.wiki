@@ -1,5 +1,3 @@
-[Headers](#headers)
-
 # Iterate two lists in parallel
 
 ## VectorOperation
