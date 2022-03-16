@@ -135,17 +135,78 @@ func Today: <"Current date.">
 
 ## AddDays
 
-## CalculationPeriodRange
+```
+func AddDays: <"Adds the specified number of calendar days to the supplied date.  A negative number will generate a date before the supplied date.">
+    inputs:
+        inputDate date (1..1) <"The base date for the calculation.">
+        numDays int (1..1) <"The number of days to add.">
+    output:
+        resultDate date (1..1) <"The date shifted by the specified number of days.">
+```
 
 ## DateDifference
 
+```
+func DateDifference: <"Subtracts the two supplied dates to return the number of calendar days between them.  A negative number implies first is after second.">
+    inputs:
+        firstDate date (1..1) <"The earlier date.">
+        secondDate date (1..1) <"The later date.">
+    output:
+        difference int (1..1) <"The number of calendar days second date is after firstDate. Negative means secondDate is before firstDate.">
+```
+
 ## LeapYearDateDifference
+
+```
+func LeapYearDateDifference: <"Subtracts the two supplied dates to return the number of leap year calendar days between them. A negative number implies firstDate is after secondDate.">
+    inputs:
+        firstDate date (1..1) <"The left side of the subtraction.">
+        secondDate date (1..1) <"The right side of the subtraction.">
+    output:
+        difference int (1..1) <"The number of leap year calendar days secondDate is after firstDate. Negative means secondDate is before firstDate.">
+```
 
 ## DayOfWeek
 
+```
+func DayOfWeek: <"Returns the day of week corresponding to the supplied date.">
+    inputs:
+        date date (1..1) <"The date for which the weekday is needed.">
+    output:
+        dayOfWeek DayOfWeekEnum (1..1) <"The day of the week as an enumerated value.">
+```
+## CalculationPeriodRange
+
+```
+func CalculationPeriodRange:
+    inputs:
+        startDate date (0..1) // should be AdjustableOrRelativeDate
+        endDate date (0..1) // should be AdjustableOrRelativeDate
+        dateAdjustments BusinessDayAdjustments (0..1) 
+    output:
+        result CalculationPeriodData (1..1)
+```
+
 ## CalculationPeriod
 
+```
+func CalculationPeriod: <"2006 ISDA Definition Section 4.13. 'Calculation Period' means, in respect of a Swap Transaction and a party, each period from, and including, one Period End Date of that party to, but excluding, the next following applicable Period End Date during the Term of the Swap Transaction, except that (a) the initial Calculation Period for the party will commence on, and include, the Effective Date and (b) the final Calculation Period for the party will end on, but exclude, the Termination Date.">
+    inputs:
+        calculationPeriodDates CalculationPeriodDates (1..1)
+        date date (1..1)
+    output:
+        result CalculationPeriodData (1..1)
+```
+
 ## CalculationPeriods
+
+```
+func CalculationPeriods: <"2006 ISDA Definition Section 4.13. 'Calculation Period' means, in respect of a Swap Transaction and a party, each period from, and including, one Period End Date of that party to, but excluding, the next following applicable Period End Date during the Term of the Swap Transaction, except that (a) the initial Calculation Period for the party will commence on, and include, the Effective Date and (b) the final Calculation Period for the party will end on, but exclude, the Termination Date.">
+    inputs:
+        calculationPeriodDates CalculationPeriodDates (1..1)
+    output:
+        result CalculationPeriodData (0..*)
+```
 
 
 # Provide external data
@@ -154,4 +215,23 @@ func Today: <"Current date.">
 
 ## BusinessCenterHolidays
 
+```
+func BusinessCenterHolidays:
+    // data provider - implementation provides dates from data source
+    inputs:
+        businessCenter BusinessCenterEnum (1..1)
+    output:
+        holidayDates date (0..*)
+```
+
 ## IndexValueObservation
+
+```
+func IndexValueObservation: <"Retrieve the values of the supplied index on the specified observation date.">
+    // data provider - implementation provides observed value from data source
+    inputs:
+        observationDate date (1..1)
+        floatingRateOption FloatingRateOption (1..1)
+    output:
+        observedValue number (1..1)
+```
