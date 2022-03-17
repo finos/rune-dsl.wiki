@@ -16,9 +16,9 @@ Currently, the `only-element` operator is only valid in two locations: after a f
 
 Empty lists `[]` are currently not allowed syntactically. We intend to lift this restriction.
 
-4. **Remove parenthesis from the internal abstract syntax tree (AST) of Rosetta.**
+4. **Remove parentheses from the internal abstract syntax tree (AST) of Rosetta.**
 
-Parenthesis currently are parsed as a separate node in the AST of a Rosetta model. This is redundant: they are only relevant in the *concrete syntax* of a Rosetta model, and representing them in the AST complicates downstream processing such as type checking and code generation.
+Parentheses currently are parsed as a separate node in the AST of a Rosetta model. This is redundant: they are only relevant in the *concrete syntax* of a Rosetta model, and representing them in the AST complicates downstream processing such as type checking and code generation.
 
 ## Remove redundant AST elements using syntactic sugar
 
