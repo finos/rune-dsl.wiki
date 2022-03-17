@@ -6,7 +6,7 @@ The roadmap contains recommendations proposed in the thesis [Formalizing a Model
 ## Current
 
 - Project - DSL Type Formalisation
-  - Q1 2022 [Phase 1: Enhanced validation for literals, binary operations and conditional expressions](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Type-Formalisation#phase-1-enhanced-validation-for-literals-binary-operations-and-conditional-expressions#Phase-1)
+  - Q1 2022 [Phase 1: Enhanced validation for literals, binary operations and conditional expressions](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Type-Formalisation#phase-1-enhanced-validation-for-literals-binary-operations-and-conditional-expressions#Phase-1-explorative:-enhanced-validation-for-literals-binary-operations-and-conditional-expressions)
   - Q2 2022 Phase 2
 
 ## Future
