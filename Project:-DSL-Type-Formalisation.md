@@ -1,6 +1,6 @@
 # Project - DSL Type Formalisation
 
-### Phase 1: Enhanced validation for literals, binary operations and conditional expressions 
+### Exploratory phase: enhanced validation for literals, binary operations and conditional expressions 
 
 **Problem:**
 Our validator often misses cases of invalid expressions.
