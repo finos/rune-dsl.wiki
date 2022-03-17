@@ -1,5 +1,3 @@
-# Project - DSL Type Formalisation
-
 ## Context: validation of expressions
 
 Rosetta supports a wide range of expressions and operations for specifying the output of a function. For example, we can define a function that either multiplies or divides two integers, depending on whether their sum is smaller than 10, by combining a conditional expression (if-then-else), arithmetic operators (+, *, /) and a comparison operator (<).
