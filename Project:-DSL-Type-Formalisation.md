@@ -1,26 +1,5 @@
 # Project - DSL Type Formalisation
 
-### Exploratory phase: enhanced validation for literals, binary operations and conditional expressions 
-
-**Problem:**
-Our validator often misses cases of invalid expressions.
-
-**Example:**
-The following erroneous expression is not detected.
-```
-if [True, False] then
-  5 / [1, 2]
-else
-  1 + empty
-```
-
-**Solution:**
-We intend to use a more disciplined approach for validating expressions by implementing the type system as proposed in the thesis [Formalizing a Modelling Language for the Financial Industry](https://github.com/SimonCockx/nouga/blob/83345efb35d50dab8674040e3aad4663c2c55208/thesis/final-digital.pdf) by Simon Cockx. In this way we get a system that can actually reason about expressions, which allows us to give *complete* validation for our users, effectively getting rid of missed cases. As an initial proof-of-concept, we focus on literals, binary operations and conditional expressions. We will implement the type system using the [Xsemantics](https://projects.eclipse.org/projects/modeling.xsemantics) framework.
-
-**Long-term benefits:**
-- When extending Rosetta by adding new kinds of expressions, adding correct validation becomes less work and much less error-prone than the current approach.
-- We can use the type system to improve Rosetta in other ways. For example, we could provide smarter code completion for Rosetta users. Moreover, this type system would allow us to resolve some issues with code generation (i.e., type coercion).
-
 ## Context: validation of expressions
 
 Rosetta supports a wide range of expressions and operations for specifying the output of a function. For example, we can define a function that either multiplies or divides two integers, depending on whether their sum is smaller than 10, by combining a conditional expression (if-then-else), arithmetic operators (+, *, /) and a comparison operator (<).
@@ -59,3 +38,25 @@ func ListOfThree:
 ```
 
 The thesis [Formalizing a Modelling Language for the Financial Industry](https://github.com/SimonCockx/nouga/blob/83345efb35d50dab8674040e3aad4663c2c55208/thesis/final-digital.pdf) by Simon Cockx has analyzed this problem and we intend to implement its proposed solution.
+
+## Phase 1 (explorative): enhanced validation for literals, binary operations and conditional expressions 
+
+**Problem:**
+Our validator often misses cases of invalid expressions.
+
+**Example:**
+The following erroneous expression is not detected.
+```
+if [True, False] then
+  5 / [1, 2]
+else
+  1 + empty
+```
+
+**Solution:**
+We intend to use a more disciplined approach for validating expressions by implementing the type system as proposed in the thesis [Formalizing a Modelling Language for the Financial Industry](https://github.com/SimonCockx/nouga/blob/83345efb35d50dab8674040e3aad4663c2c55208/thesis/final-digital.pdf) by Simon Cockx. In this way we get a system that can actually reason about expressions, which allows us to give *complete* validation for our users, effectively getting rid of missed cases. As an initial proof-of-concept, we focus on literals, binary operations and conditional expressions. We will implement the type system using the [Xsemantics](https://projects.eclipse.org/projects/modeling.xsemantics) framework.
+
+**Long-term benefits:**
+- When extending Rosetta by adding new kinds of expressions, adding correct validation becomes less work and much less error-prone than the current approach.
+- We can use the type system to improve Rosetta in other ways. For example, we could provide smarter code completion for Rosetta users. Moreover, this type system would allow us to resolve some issues with code generation (i.e., type coercion).
+
