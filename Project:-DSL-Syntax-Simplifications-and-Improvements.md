@@ -1,4 +1,4 @@
-Rosetta has grown over the years: new features have appeared and new kinds of expressions got supported. Looking back, some features could have been implemented in a better way or are unnecessarily complex. To simplify the upcoming work described in the [Roadmap](https://github.com/REGnosys/rosetta-dsl/wiki/Roadmap), we intend to clean up the syntax of Rosetta in a couple of (non-intrusive) ways. Furthermore, we introduce a new and explicit way to instantiate data types with a JSON-like syntax.
+Rosetta has grown over the years: new features have appeared and new kinds of expressions got supported. Looking back, some features could have been implemented in a better way or are unnecessarily complex. To simplify the upcoming work described in the [Roadmap](https://github.com/REGnosys/rosetta-dsl/wiki/Roadmap), we intend to clean up the syntax of Rosetta in a couple of non-intrusive ways. Furthermore, we introduce a new and explicit way to instantiate data types with a JSON-like syntax.
 
 ## Improve the implementation of the current syntax of Rosetta
 
