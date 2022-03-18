@@ -60,7 +60,7 @@ func CreateEmployee:
 ```
 Now we can instantiate an `Employee` by calling `CreateEmployee(...)`.
 
-Additionally, as an edge case, it is currently impossible to instantiate a data type without any properties. (which can be useful in some cases)
+Additionally, as an edge case, it is currently impossible to instantiate a data type without any properties. (which has proven to be useful for some of our clients)
 ```
 type Zero:
 
