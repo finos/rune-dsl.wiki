@@ -74,7 +74,7 @@ func CreateZero:
 We intend to introduce an intuitive JSON-like syntax to instantiate a data type. For example, we could instantiate an `Employee` called Dwight Schrute who has a mentor called Michael Scott as follows.
 ```
 Employee {
-  name: "Dwight Schrute", // assistent *to* the manager
+  name: "Dwight Schrute",
   salary: 4800.00,
   isSeniorMember: False,
   mentor: Employee {
