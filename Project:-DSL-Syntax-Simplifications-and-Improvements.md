@@ -31,3 +31,85 @@ This reduces the number of cases that the type checker and code generators shoul
 
 ## Add JSON-like syntax for instantiating data types
 
+**Problem**:
+There is currently no way to explicitly instantiate a data type.
+
+**Example**:
+Suppose we want to describe an employee of a company.
+```
+type Employee:
+  name string (1..1)
+  salary number (1..1)
+  isSeniorMember boolean (1..1)
+  mentor Employee (0..1)
+```
+Currently, the only way to actually make an instance of this type, is to define a function that returns an `Employee`. This is quite verbose.
+```
+func CreateEmployee:
+  inputs:
+    name string (1..1)
+    salary number (1..1)
+    isSeniorMember boolean (1..1)
+    mentor Employee (0..1)
+  output:
+    result Employee (1..1)
+  set result->name: name
+  set result->salary: salary
+  set result->isSeniorMember: isSeniorMember
+  set result->mentor: mentor
+```
+Now we can instantiate an `Employee` by calling `CreateEmployee(...)`.
+
+Additionally, as an edge case, it is currently impossible to instantiate a data type without any properties. (which can be useful in some cases)
+```
+type Zero:
+
+func CreateZero:
+  output:
+    result Zero (1..1)
+  set result: ??? // impossible to implement this function
+```
+
+**Solution**:
+We intend to introduce an intuitive JSON-like syntax to instantiate a data type. For example, we could instantiate an `Employee` called Dwight Schrute who has a mentor called Michael Scott as follows.
+```
+Employee {
+  name: "Dwight Schrute",
+  salary: 4800.00,
+  isSeniorMember: False,
+  mentor: Employee {
+    name: "Michael Scott",
+    isSeniorMember: True,
+    salary: 6300.00,
+    mentor: empty
+  }
+}
+```
+Note that properties may be written in any order (see the `salary` and `isSeniorMember` properties of Michael Scott).
+
+In many Rosetta models such as the CDM, it is common practice to have data types with many optional properties, e.g., with a cardinality constraint `(0..1)`. In such cases, it is inconvenient to set most of them to `empty` explicitly. We'll therefore add a shorthand, `...`, which stand for "assign `empty` to every other property". An example taken from the CDM:
+```
+type ProductIdentification:
+	productQualifier productType (0..1)
+	primaryAssetData AssetClassEnum (0..1)
+	secondaryAssetData AssetClassEnum (0..*)
+	externalProductType ExternalProductType (0..*)
+	productIdentifier ProductIdentifier (0..*)
+```
+We could then write
+```
+ProductIdentification {
+  primaryAssetData: AssetClassEnum->Credit,
+  ...
+}
+```
+which would be equivalent with
+```
+ProductIdentification {
+  primaryAssetData: AssetClassEnum->Credit,
+  productQualifier: empty,
+  secondaryAssetData: empty,
+  externalProductType: empty,
+  productIdentifier: empty
+}
+```
