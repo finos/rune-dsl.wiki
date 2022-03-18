@@ -11,7 +11,7 @@ The roadmap contains recommendations proposed in the thesis [Formalizing a Model
 ## Future
 
 - Project - TBD
-  - Q2 2022 [Phase 2: Clean up Rosetta syntax to simplify upcoming work](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Syntax-Simplifications-and-Improvements#phase-2-clean-up-rosetta-syntax-to-simplify-upcoming-work)
+  - Q2 2022 [Phase 2: Add JSON syntax and clean up Rosetta syntax to simplify upcoming work](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Syntax-Simplifications-and-Improvements#phase-2-add-json-syntax-and-clean-up-rosetta-syntax-to-simplify-upcoming-work)
   - Q3 2022
 
 2023 - No work defined.
