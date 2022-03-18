@@ -90,11 +90,11 @@ Note that properties may be written in any order (see the `salary` and `isSenior
 In many Rosetta models such as the CDM, it is common practice to have data types with many optional properties, e.g., with a cardinality constraint `(0..1)`. In such cases, it is inconvenient to set most of them to `empty` explicitly. We'll therefore add a shorthand, `...`, which stand for "assign `empty` to every other property". An example taken from the CDM:
 ```
 type ProductIdentification:
-	productQualifier productType (0..1)
-	primaryAssetData AssetClassEnum (0..1)
-	secondaryAssetData AssetClassEnum (0..*)
-	externalProductType ExternalProductType (0..*)
-	productIdentifier ProductIdentifier (0..*)
+  productQualifier productType (0..1)
+  primaryAssetData AssetClassEnum (0..1)
+  secondaryAssetData AssetClassEnum (0..*)
+  externalProductType ExternalProductType (0..*)
+  productIdentifier ProductIdentifier (0..*)
 ```
 We could then write
 ```
