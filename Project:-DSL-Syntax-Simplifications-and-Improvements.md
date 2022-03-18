@@ -6,7 +6,7 @@ This change should not have a noticeable effect, but it will simplify upcoming i
 
 1. **The argument of an `only exists` operation should always end in a feature call `->`.**
 
-Currently, it is possible to write an expression such as `myVariable only exists`, which is not intentional. Arguments of `only exists` should always end in a feature call such as `myVariable -> myProperty only exists`. As Simon Cockx discusses in his thesis, this might only look like a small thing, but it would actually decrease the complexity of code generators in a non-trivial way.
+Currently, it is possible to write an expression such as `myVariable only exists`, which is not intentional. Arguments of `only exists` should always end in a feature call such as `myVariable -> myAttribute only exists`. As Simon Cockx discusses in his thesis, this might only look like a small thing, but it would actually decrease the complexity of code generators in a non-trivial way.
 
 2. **The `only-element` operation can be used in any context.**
 
@@ -87,7 +87,7 @@ Employee {
 ```
 Note that properties may be written in any order (see the `salary` and `isSeniorMember` properties of Michael Scott).
 
-In many Rosetta models such as the CDM, it is common practice to have data types with many optional properties, e.g., with a cardinality constraint `(0..1)`. In such cases, it is inconvenient to set most of them to `empty` explicitly. We'll therefore add a shorthand, `...`, which stand for "assign `empty` to every other property". An example taken from the CDM:
+In many Rosetta models such as the CDM, it is common practice to have data types with many optional properties, e.g., with a cardinality constraint `(0..1)`. In such cases, it is inconvenient to set most of them to `empty` explicitly. We'll therefore add a shorthand, `...`, which stand for "assign `empty` to every other attribute". An example taken from the CDM:
 ```
 type ProductIdentification:
   productQualifier productType (0..1)
@@ -113,3 +113,18 @@ ProductIdentification {
   productIdentifier: empty
 }
 ```
+
+## Further suggestions
+The following proposals still need to be discussed and might not make it to the final version of this project.
+
+1. **Rethink the `assign-output`/`set`/`add` syntax for defining the output of a function.**
+
+Right now, the output of a function is defined as a series of `assign-output`/`set`/`add` statements, each of which has a so called "assign path" consisting of an arbitrary number of feature calls together with optional indexing. This complicates checking the validity of a function: does this series of statements define the output *completely*? How should we type check an assign path involving features with plural cardinality? How should we check the cardinality constraint for a series of `set` and `add` statements?
+
+**Proposal 1**: With the new JSON syntax to instantiate data types, we might be able to replace these multiple statements with a single `set: <expression>` statement that completely defines the output with a single expression. This would circumvent creating complex solutions to the problems from above. On the downside, this would require changes to every existing Rosetta model.
+
+**Proposal 2**: Create a validity rule to check that every attribute of the output is completely defined. If the implementation of a function is intended to be left abstract, then a user should make this intention explicit by writing `abstract` before the function declaration. Also add validity rules that an assign path may not contain attributes with non-singular cardinality in the middle (i.e., it may only end with such an attribute). Also make it possible to index the root of an assign path. This is less intrusive; only the `abstract` modifier would need to be added to functions that are left abstract.
+
+2. **Add a `not` operator.**
+
+There is currently no operator for boolean negation. This could be added quite simply.
