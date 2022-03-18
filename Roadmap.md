@@ -8,7 +8,8 @@ The roadmap contains recommendations proposed in the thesis [Formalizing a Model
 - Project - DSL Type Formalisation
   - Q1 2022 [Phase 1: POC of formalized type system](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Type-Formalisation#phase-1-explorative-enhanced-validation-for-literals-binary-operations-and-conditional-expressions)
   - Q2 2022 [Phase 2: Add JSON syntax and clean up Rosetta syntax to simplify upcoming work](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Syntax-Simplifications-and-Improvements#phase-2-add-json-syntax-and-clean-up-rosetta-syntax-to-simplify-upcoming-work)
-  - Q3 2022
+  - Q3 2022 [Phase 3: Complete type validation for all Rosetta expressions](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Type-Formalisation#phase-3-complete-type-validation-for-all-rosetta-expressions)
+  - Q4 2022 [Phase 4: Precise specification of the Rosetta language](https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-semantics-formalization#phase-4-precise-specification-of-the-rosetta-language)
 
 ## Future
 
