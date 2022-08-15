@@ -58,7 +58,21 @@ We intend to use a more disciplined approach for validating expressions by imple
 - When extending Rosetta by adding new kinds of expressions, adding correct validation becomes less work and much less error-prone than the current approach.
 - We can use the type system to improve Rosetta in other ways. For example, we could provide smarter code completion for Rosetta users. Moreover, this type system would allow us to resolve some issues with code generation (i.e., type coercion).
 
-## Phase 3: complete type validation for all Rosetta expressions
+- literals (done)
+- list literals (done?)
+- conditional expressions (done?)
+- binary operations
+- arithmetic expressions
+
+## Phase 2: Syntax Simplifications and Improvements
+
+https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Syntax-Simplifications-and-Improvements
+
+## Phase 3: Complete type validation for all Rosetta expressions
 
 In this phase, we intend to complete the work done in phase 1 by covering all kinds of expressions.
+
+## Phase 4: Semantics formalization
+
+https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Semantics-formalization
 
