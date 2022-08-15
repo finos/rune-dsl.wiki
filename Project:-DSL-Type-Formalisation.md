@@ -74,5 +74,5 @@ In this phase, we intend to complete the work done in phase 1 by covering all ki
 
 ## Phase 4: Semantics formalization
 
-https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Semantics-formalization
+[[Project:-DSL-Semantics-formalization]]
 
