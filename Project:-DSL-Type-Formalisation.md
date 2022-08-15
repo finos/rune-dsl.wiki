@@ -66,7 +66,7 @@ We intend to use a more disciplined approach for validating expressions by imple
 
 ## Phase 2: Syntax Simplifications and Improvements
 
-https://github.com/REGnosys/rosetta-dsl/wiki/Project:-DSL-Syntax-Simplifications-and-Improvements
+[Project:-DSL-Syntax-Simplifications-and-Improvements]
 
 ## Phase 3: Complete type validation for all Rosetta expressions
 
