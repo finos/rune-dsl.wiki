@@ -58,9 +58,10 @@ We intend to use a more disciplined approach for validating expressions by imple
 - When extending Rosetta by adding new kinds of expressions, adding correct validation becomes less work and much less error-prone than the current approach.
 - We can use the type system to improve Rosetta in other ways. For example, we could provide smarter code completion for Rosetta users. Moreover, this type system would allow us to resolve some issues with code generation (i.e., type coercion).
 
-- literals (done)
-- list literals (done?)
-- conditional expressions (done?)
+**Completed**
+- literals
+- list literals
+- conditional expressions
 - binary operations
 - arithmetic expressions
 
