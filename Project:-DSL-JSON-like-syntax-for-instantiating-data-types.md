@@ -55,7 +55,7 @@ Furthermore, these expressions will be validated automatically by our type syste
 
 Note that properties may be written in any order (see the `salary` and `isSeniorMember` properties of Michael Scott).
 
-## Additional "`...`" syntax for assigning `empty` to all absent attributes
+## Additional triple-dot syntax for assigning `empty` to all absent attributes
 
 In many Rosetta models such as the CDM, it is common practice to have data types with many optional properties, e.g., with a cardinality constraint `(0..1)`. In such cases, it is inconvenient to set most of them to `empty` explicitly. We'll therefore add a shorthand, `...`, which stand for "assign `empty` to every other attribute". An example taken from the CDM:
 ```
@@ -85,3 +85,8 @@ ProductIdentification {
 ```
 
 Note that if assigning `empty` to absent attributes would be done implicitly instead, it would be easy to accidentally forget to assign an attribute. The benefit of making this explicit with `...` is that validation will be more thorough and might prevent additional mistakes.
+
+## Benefits
+- Constructor-like functions such as `CreateEmployee` can be removed from the CDM and other Rosetta models.
+- It becomes possible to instantiate empty data types such as the `Zero` type described above.
+- The triple-dot syntax improves validation, preventing mistakes from sneaking up in the CDM and other Rosetta models.
