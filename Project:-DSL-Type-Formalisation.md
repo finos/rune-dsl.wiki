@@ -69,7 +69,7 @@ We intend to use a more disciplined approach for validating expressions by imple
 
 [[Project:-DSL-Syntax-Simplifications-and-Improvements]]
 
-## Phase 3: Complete type validation for all Rosetta expressions
+## Phase 4: Complete type validation for all Rosetta expressions
 
 In this phase, we intend to complete the work done in phase 1 by covering all kinds of expressions.
 
