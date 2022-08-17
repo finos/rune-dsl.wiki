@@ -1,4 +1,4 @@
-# Phase 4: precise specification of the Rosetta language
+# Phase 5: precise specification of the Rosetta language
 
 ## Context: code generation
 
