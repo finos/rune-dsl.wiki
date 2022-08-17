@@ -73,11 +73,4 @@ We intend to use a more disciplined approach for validating expressions by imple
 
 In this phase, we intend to complete the work done in phase 1 by covering all kinds of expressions.
 
-## Phase 4: Constructor syntax
-
-// Add link here
-
-## Phase 5: Semantics formalization
-
-[[Project:-DSL-Semantics-formalization]]
 
