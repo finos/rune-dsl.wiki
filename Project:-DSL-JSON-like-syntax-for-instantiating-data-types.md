@@ -86,7 +86,7 @@ ProductIdentification {
 
 Note that if assigning `empty` to absent attributes would be done implicitly instead, it would be easy to accidentally forget to assign an attribute. The benefit of making this explicit with `...` is that validation will be more thorough and might prevent additional mistakes.
 
-### Benefits
+## Benefits
 - Constructor-like functions such as `CreateEmployee` can be removed from the CDM and other Rosetta models.
 - It becomes possible to instantiate empty data types such as the `Zero` type described above.
 - The triple-dot syntax improves validation, preventing mistakes from sneaking up in the CDM and other Rosetta models.
