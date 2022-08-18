@@ -26,16 +26,6 @@ func CreateEmployee:
 ```
 With this function, we can instantiate an `Employee` by calling `CreateEmployee(...)`. We have to write such a function each time we want to actually instantiate some data type.
 
-Additionally, as an edge case, it is currently impossible to instantiate a data type without any properties. (which has proven to be useful for some of our clients)
-```
-type Zero:
-
-func CreateZero:
-  output:
-    result Zero (1..1)
-  set result: ??? // impossible to implement this function
-```
-
 ## Solution
 We intend to introduce an intuitive JSON-like syntax to instantiate a data type. For example, we could instantiate an `Employee` called Dwight Schrute who has a mentor called Michael Scott as follows.
 ```
