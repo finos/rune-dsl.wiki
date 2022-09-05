@@ -115,7 +115,7 @@ func ExtractPriceType:
             filter [ item = PriceTypeEnum->AssetPrice ]
 ```
  
-## Implement CodeLens feature to show “item” type and cardinality in Rosetta
+## Implement CodeLens feature to overlay type and cardinality in Rosetta UI
 
 The DSL underlying technology and Rosetta application infrastructure both support CodeLens, which allows for information to be displayed over the code to assist the user.
 
