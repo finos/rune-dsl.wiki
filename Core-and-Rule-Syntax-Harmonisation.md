@@ -206,7 +206,7 @@ The Core syntax will adopt the feature to concatenate operations where the previ
 Rule syntax - the current rule expression concatenation syntax does not support processing as a list, therefore the `extract` of the initialRate attribute (e.g. a list of Price) cannot be separated from the function call.
 
 ```
-extract FloatingRateSpread( InterestRatePayout -> rateSpecification -> floatingRate -> FloatingRateSpread )
+extract FloatingRateSpread( InterestRatePayout -> rateSpecification -> floatingRate -> initialRate )
 ```
 ```
 func FloatingRateSpread:
@@ -220,7 +220,7 @@ The proposed concatenation syntax supports processing as a list using the `extra
 
 Written code:
 ```
-extract     [ item -> rateSpecification -> floatingRate ]
+extract     [ item -> rateSpecification -> floatingRate -> initialRate ]
 extract all [ FloatingRateSpread( item ) ]
 ```
 
@@ -244,7 +244,7 @@ Rule syntax - if the calls to `TradeForEvent`, `ProductForTrade` and `InterestRa
 extract TradeForEvent
 then extract ProductForTrade
 then extract InterestRateLeg1
-then InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
+then extract InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
 ```
 
 Core syntax - if the calls to `TradeForEvent`, `ProductForTrade` and `InterestRateLeg1` were implemented as a `func` (rather than a `reporting rule`) then the parameter must be specified.
@@ -253,7 +253,7 @@ Core syntax - if the calls to `TradeForEvent`, `ProductForTrade` and `InterestRa
 extract TradeForEvent( ReportableEvent )
 then extract ProductForTrade( Trade )
 then extract InterestRateLeg1( Product )
-then InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
+then extract InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
 ```
 
 #### After
@@ -271,18 +271,20 @@ extract [ item -> rateSpecification -> floatingRate -> initialRate ]
 With CodeLens:
 
 ![image](https://user-images.githubusercontent.com/39260692/188490586-439d3fe1-4d4d-48ba-b673-6226f8d9d68f.png)
-
   
 ## Reporting rules allow multiple inputs parameters / multiple cardinality
 
 Add a mandatory inputs and output declaration in the Reporting Rule syntax.  This has a few advantages:
-•	Multiple inputs can be specified (currently only one allowed)
-•	Input parameters can have multiple cardinality (currently only single cardinality allowed)
-•	The rule expression can be validated against the declared input and output type/cardinality rather than analysing the surrounding rules.
 
-Example
-Before
+- Multiple inputs can be specified (currently only one allowed)
+- Input parameters can have multiple cardinality (currently only single cardinality allowed)
+- The rule expression can be validated against the declared input and output type/cardinality rather than analysing the surrounding rules.
 
+### Example
+
+#### Before
+
+```
 reporting rule FloatingRateSpread
     [regulatoryReference ESMA EMIR Refit table "2h" dataElement "87"]
     extract ReportableEvent -> reportableTrade -> trade
@@ -292,92 +294,42 @@ reporting rule FloatingRateSpread
             then filter when Price -> priceExpression -> spreadType = Spread
             then extract Price -> amount
     as "9.999 Floating rate spread of leg 1"
+```
 
-After
+#### After
 
+
+```
+reporting rule FloatingRateSpread:
+    [regulatoryReference ESMA EMIR Refit table "2h" dataElement "87"]
+    // for single input, specifying inputs is not required
+    extract [ TradeForEvent ]
+    extract [ ProductForTrade ]
+    extract [ InterestRateLeg1 ]
+    extract [ item -> rateSpecification -> floatingRate -> initialRate ]
+    filter  [ item -> priceExpression -> spreadType = SpreadTypeEnum->Spread ]
+    extract [ item -> amount ]
+    only-element
+    as "9.999 Floating rate spread of leg 1"
+```
+
+```
 reporting rule FloatingRateSpread:
     [regulatoryReference ESMA EMIR Refit table "2h" dataElement "87"]
     inputs: 
         reportableEvent ReportableEvent (1..1)
         spreadType SpreadTypeEnum (1..1)
-    output: spread number (1..1)
+    output: spread number (0..1)
     set spread:
-      extract ReportableEvent TradeForEvent 
-      extract Trade              [ item -> tradableProduct -> product ]
-      extract Product            [ InterestRateLeg1 ]
-      extract InterestRatePayout [ item -> rateSpecification -> floatingRate -> initialRate ]
-      filter  Price              [ item -> priceExpression -> spreadType = Spread ]
-      extract Price              [ item -> amount ]
+      extract [ TradeForEvent ]
+      extract [ ProductForTrade ]
+      extract [ InterestRateLeg1 ]
+      extract [ item -> rateSpecification -> floatingRate -> initialRate ]
+      filter  [ item -> priceExpression -> spreadType = spreadType ]
+      extract [ item -> amount ]
       only-element
     as "9.999 Floating rate spread of leg 1"
-
-
-reporting rule FloatingRateSpread:
-    [regulatoryReference ESMA EMIR Refit table "2h" dataElement "87"]
-    // for single input, specifying inputs is not required
-    extract ReportableEvent TradeForEvent 
-    extract Trade              [ item -> tradableProduct -> product ]
-    extract Product            [ InterestRateLeg1 ]
-    extract InterestRatePayout [ item -> rateSpecification -> floatingRate -> initialRate ]
-    filter  Price              [ item -> priceExpression -> spreadType = spreadType ]
-    extract Price              [ item -> amount ]
-    only-element Price
-    as "9.999 Floating rate spread of leg 1"
-
-reporting rule FloatingRateSpread:
-    [regulatoryReference ESMA EMIR Refit table "2h" dataElement "87"]
-    // for single input, specifying inputs is not required
-    TradeForEvent
-            extract [ item -> tradableProduct -> product ]
-            extract [ InterestRateLeg1( item ) ]
-            extract item -> rateSpecification -> floatingRate -> initialRate
-            filter when [ item -> priceExpression -> spreadType = Spread ]
-            extract [ item -> amount ]
-    as "9.999 Floating rate spread of leg 1"
-
-
-
-reporting rule FloatingRateSpread:
-    [regulatoryReference ESMA EMIR Refit table "2h" dataElement "87"]
-    inputs: reportableEvent ReportableEvent (1..1)
-    return:
-        reportableEvent -> reportableTrade -> trade
-            then item -> tradableProduct -> product
-            then InterestRateLeg1( item )
-            then item -> rateSpecification -> floatingRate -> initialRate
-                filter when [ item -> priceExpression -> spreadType = Spread ]
-                extract [ item -> amount ]
-    as "9.999 Floating rate spread of leg 1"
-
-
-
- 
-Adopt concise syntax to call a reporting rule
-For a Reporting Rule that has a has one input parameter, the call to invoke the rule can omit the parameter.
-
-Example
-Before
-The calls to ProductForTrade and InterestRateLeg1 both have one input parameter.
-
-extract TradeForEvent
-    then extract ProductForTrade
-    then extract InterestRateLeg1
-    then InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
-
-
-
-extract TradeForEvent( ReportableEvent )
-    then extract ProductForTrade( Trade )
-    then extract InterestRateLeg1( Product )
-    then InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
-
-After
-The calls to ProductForTrade and InterestRateLeg1 both have the input parameter omitted as it can be inferred by the DSL.
-
-TradeForEvent
-    extract ProductForTrade
-    extract InterestRateLeg1
-    extract [ item -> rateSpecification -> floatingRate -> initialRate ]
+```
 
 
 Auto-formatting
@@ -401,34 +353,43 @@ Implementation
 13.	Update CDM and all other models (to use extract)
 14.	Replace top-level report code generator with func generator
  
-Appendix
+# Appendix
 
-Adopt List Keywords – extract and filter when
-The Core syntax will adopt the preferred keywords for processing lists, e.g. “extract” and “filter when”, replacing “map” and “filter”.
+## Adopt List Keywords – `extract` and `filter when`
 
-Syntax
-Before
+The Core syntax will adopt the preferred keywords for processing lists, e.g. `extract` replacing `map`.
+
+### Syntax
+
+#### Before
+
 Using expression with named list parameter.
 
+```
 set outputList:
     inputList
         map <Named item> [<Expression to modify named item>]
         filter <Named item> [<Boolean expression to filter named item>]
+```
 
+#### After
 
-After
 Using expression with named list parameter.
 
+```
 set outputList:
     inputList
         extract <Named item> [<Expression to modify named item>]
-        filter when <Named item> [<Boolean expression to filter named item>]
+        filter <Named item> [<Boolean expression to filter named item>]
+```
 
+### Example
 
-Example
-Before
+#### Before
+
 Using expression with named list parameter.
 
+```
 func ExtractPriceType: 
     inputs:
         prices Price (0..*)
@@ -439,11 +400,13 @@ func ExtractPriceType:
         prices 
             map price [ price -> priceType ]
             filter priceType [ priceType = PriceTypeEnum->AssetPrice ]
+```
 
+#### After
 
-After
 Using expression with named list parameter.
 
+```
 func ExtractPriceType: 
     inputs:
         prices Price (0..*)
@@ -453,5 +416,5 @@ func ExtractPriceType:
     set priceTypeEnums:
         prices 
             extract price [ price -> priceType ]
-            filter when priceType [ priceType = PriceTypeEnum->AssetPrice ]
-
+            filter priceType [ priceType = PriceTypeEnum->AssetPrice ]
+```
