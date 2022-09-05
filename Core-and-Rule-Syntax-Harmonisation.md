@@ -179,6 +179,21 @@ Note that:
 - Single cardinality expressions can be concatenated with the `extract` keyword, no need for `then`
 - Multiple cardinality expression concatenation is already supported in Core syntax (no changes required)
 
+Written code:
+
+extract ReportableEvent TradeForEvent( item ) 
+    extract [ item -> tradableProduct -> product ]
+    extract [ InterestRateLeg1( item) ]
+    extract [ item -> rateSpecification -> floatingRate -> initialRate ]
+    filter  [ item -> priceExpression -> spreadType = Spread ]
+    extract [ item -> amount ]
+
+With CodeLens:
+
+![image](https://user-images.githubusercontent.com/39260692/188473725-7327626d-650f-4d34-ac08-c1dcda4a908d.png)
+
+
+
 Then processes lists as lists
 
 TradeForEvent( reportableEvent ) 
