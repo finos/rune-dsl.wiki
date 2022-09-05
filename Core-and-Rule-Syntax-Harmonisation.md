@@ -112,10 +112,11 @@ func ExtractPriceType:
     set priceTypeEnums:
         prices 
             extract [ item -> priceType ]
-            filter when [ item = PriceTypeEnum->AssetPrice ]
+            filter [ item = PriceTypeEnum->AssetPrice ]
 ```
  
-Implement CodeLens feature to show “item” type and cardinality in Rosetta
+## Implement CodeLens feature to show “item” type and cardinality in Rosetta
+
 The DSL underlying technology and Rosetta application infrastructure both support CodeLens, which allows for information to be displayed over the code to assist the user.
 
 In the example below, the type and cardinality information has been inferred and overlayed in grey text.  This is a UI feature…
