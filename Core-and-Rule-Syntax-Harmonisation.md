@@ -226,100 +226,55 @@ extract all [ FloatingRateSpread( item ) ]
 
 With CodeLens:
 
+When the CodeLens displays extra information when the cardinality is multi. 
+
 ![image](https://user-images.githubusercontent.com/39260692/188488935-0e0b0cf3-4bbf-45c6-a6e3-9a111534fc4f.png)
 
-      
+## Adopt concise syntax to call a reporting rule
 
+For a Reporting Rule that has one input parameter, the call to invoke the rule can omit the parameter.
 
+### Example
 
+#### Before
 
+Rule syntax - if the calls to `TradeForEvent`, `ProductForTrade` and `InterestRateLeg1` were implemented as a `reporting rule` (rather than a `func`) then the parameter can be omitted.
 
+```
+extract TradeForEvent
+then extract ProductForTrade
+then extract InterestRateLeg1
+then InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
+```
 
+Core syntax - if the calls to `TradeForEvent`, `ProductForTrade` and `InterestRateLeg1` were implemented as a `func` (rather than a `reporting rule`) then the parameter must be specified.
 
+```
+extract TradeForEvent( ReportableEvent )
+then extract ProductForTrade( Trade )
+then extract InterestRateLeg1( Product )
+then InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
+```
 
+#### After
 
+For both `func` and `reporting rule` syntax, if there is a single input parameter then it can be omitted (because it can be inferred by the DSL).
 
-Then processes lists as lists
+Written code:
+```
+extract [ TradeForEvent ]
+extract [ ProductForTrade ]
+extract [ InterestRateLeg1 ]
+extract [ item -> rateSpecification -> floatingRate -> initialRate ]
+```
 
-TradeForEvent( reportableEvent ) 
-    then [ item Trade -> tradableProduct -> product ]
-    then [ InterestRateLeg1( item Product ) ]
-    then [ item InterestRatePayout -> rateSpecification -> floatingRate -> initialRate ]
-    filter when [ item Price -> priceExpression -> spreadType = SpreadTypeEnum -> Spread ]
-    extract [ item Price -> amount ]
+With CodeLens:
 
+![image](https://user-images.githubusercontent.com/39260692/188490586-439d3fe1-4d4d-48ba-b673-6226f8d9d68f.png)
 
-Then processes lists as single items
-
-
-TradeForEvent( reportableEvent ) 
-    then [ item Trade -> tradableProduct -> product ]
-    then [ InterestRateLeg1( item Product ) ]
-    then [ item InterestRatePayout -> rateSpecification -> floatingRate -> initialRate ]
-    then-all CallPricesFunc( item )
-
-TradeForEvent( reportableEvent ) 
-    then [ item Trade -> tradableProduct -> product ]
-    then [ InterestRateLeg1( item Product ) ]
-    then [ item InterestRatePayout -> rateSpecification -> floatingRate -> initialRate ]
-    then filter when [ item Price -> priceExpression -> spreadType = Spread ]
-    then [ item Price -> amount ]
-
-
-
-
-
-extract TradeForEvent( reportableEvent ) 
-    then extract [ item -> tradableProduct -> product ]
-    then extract [ InterestRateLeg1( item ) ]
-    then extract [ item -> rateSpecification -> floatingRate -> initialRate ]
-    filter when [ item -> priceExpression -> spreadType = SpreadTypeEnum -> Spread ]
-    extract [ item -> amount ]
-
-
-
-
-TradeForEvent( reportableEvent ) 
-    map [ item -> tradableProduct -> product ]
-    map [ InterestRateLeg1( item ) ]
-    map [ item -> rateSpecification -> floatingRate -> initialRate ]
-    filter [ item -> priceExpression -> spreadType = Spread ]
-    map [ item -> amount ]
-
-
-
-
-extract ReportableEvent TradeForEvent( item ) 
-    extract Trade              [ item -> tradableProduct -> product ]
-    extract Product            [ InterestRateLeg1( item) ]
-    extract InterestRatePayout [ item -> rateSpecification -> floatingRate -> initialRate ]
-    filter  Price              [ item -> priceExpression -> spreadType = Spread ]
-    extract Price              [ item -> amount ]
-
-extract ReportableEvent TradeForEvent( item ) 
-    extract Trade              [ item -> tradableProduct -> product ]
-    extract Product            [ InterestRateLeg1( item ) ]
-    extract InterestRatePayout [ item -> rateSpecification -> floatingRate -> initialRate ]
-    extract all Price (0..*)   [ CallPricesFunc( item ) ]
-
-
-
-Implicit inputs
-
-extract ReportableEvent TradeForEvent 
-    extract Trade              [ item -> tradableProduct -> product ]
-    extract Product            [ InterestRateLeg1 ]
-    extract InterestRatePayout [ item -> rateSpecification -> floatingRate -> initialRate ]
-    filter  Price              [ item -> priceExpression -> spreadType = Spread ]
-    extract Price              [ item -> amount ]
-
-extract ReportableEvent TradeForEvent
-    extract Trade              [ item -> tradableProduct -> product ]
-    extract Product            [ InterestRateLeg1 ]
-    extract InterestRatePayout [ item -> rateSpecification -> floatingRate -> initialRate ]
-    extract all Price (0..*)   [ CallPricesFunc ]
   
-Reporting rules allow multiple inputs parameters / multiple cardinality
+## Reporting rules allow multiple inputs parameters / multiple cardinality
+
 Add a mandatory inputs and output declaration in the Reporting Rule syntax.  This has a few advantages:
 •	Multiple inputs can be specified (currently only one allowed)
 •	Input parameters can have multiple cardinality (currently only single cardinality allowed)
