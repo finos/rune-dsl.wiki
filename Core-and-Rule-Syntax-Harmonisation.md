@@ -298,6 +298,8 @@ reporting rule FloatingRateSpread
 
 #### After
 
+With single input parameter - inputs/output syntax can be omitted.
+
 Written code:
 
 ```
@@ -314,6 +316,8 @@ reporting rule FloatingRateSpread:
     as "9.999 Floating rate spread of leg 1"
 ```
 
+With multiple input parameters - inputs/output syntax must be specified.
+
 Written code:
 
 ```
@@ -322,7 +326,8 @@ reporting rule FloatingRateForSpreadType:
     inputs: 
         reportableEvent ReportableEvent (1..1)
         spreadType SpreadTypeEnum (1..1)
-    output: spread number (0..1)
+    output: 
+        spread number (0..1)
     set spread:
       extract [ TradeForEvent ]
       extract [ ProductForTrade ]
@@ -333,6 +338,9 @@ reporting rule FloatingRateForSpreadType:
       only-element
     as "9.999 Floating rate spread of leg 1"
 ```
+With CodeLens:
+
+![image](https://user-images.githubusercontent.com/39260692/188493340-a8efc981-bdba-4b59-9806-532c5562ebfa.png)
 
 # Auto-formatting
 
