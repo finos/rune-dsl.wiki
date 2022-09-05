@@ -152,28 +152,32 @@ All Rule syntax expressions must begin with an “extract” or “filter when�
 <expression>
     then <expression>
 
-## Example
+### Example
 
-### Before
+#### Before
 
 Rule syntax:
 
+```
 extract TradeForEvent( ReportableEvent ) 
     then extract Trade -> tradableProduct -> product
     then extract InterestRateLeg1( Product )
     then extract InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
     then filter when Price -> priceExpression -> spreadType = SpreadTypeEnum -> Spread
     then extract Price -> amount
+```
 
 Core syntax (inline expression)
 
+```
 InterestRateLeg1( TradeForEvent( reportableEvent ) -> tradeableProduct -> product ) -> rateSpecification -> floatingRate -> initialRate
     filter [ item -> priceExpression -> spreadType = SpreadTypeEnum -> Spread ]
     map [ item -> amount ]
-
+```
 
 Core syntax (function)
 
+```
 alias trade: TradeForEvent( reportableEvent )
 alias product: trade -> tradeableProduct -> product
 alias interestRateLeg1: InterestRateLeg1( product )
@@ -181,13 +185,13 @@ set result:
     interestRateLeg1 -> rateSpecification -> floatingRate -> initialRate
         filter [ item -> priceExpression -> spreadType = SpreadTypeEnum -> Spread ]
         map [ item -> amount ]
+```
 
+#### After
 
-After
 Note that:
-•	No “extract” for single cardinality expressions
-•	“extract” and “filter when” still used when processing lists
-•	“item” keyword used rather than type name
+- Single cardinality expressions can be concatenated with the `extract` keyword, no need for `then`
+- Multiple cardinality expression concatenation is already supported in Core syntax (no changes required)
 
 Then processes lists as lists
 
