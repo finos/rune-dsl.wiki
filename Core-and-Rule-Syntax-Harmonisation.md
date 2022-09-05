@@ -178,7 +178,7 @@ set result:
 
 Note that:
 - Single cardinality expressions can be concatenated with the `extract` keyword, no need for `then`
-- Multiple cardinality expression concatenation is already supported in Core syntax (no changes required)
+- Multiple cardinality expression concatenation is already supported in Core syntax (no changes required).  The `extract` step will process the list items one-by-one.  See next section for processing as a list.
 
 Written code:
 
@@ -187,13 +187,49 @@ extract [ TradeForEvent( item ) ]
 extract [ item -> tradableProduct -> product ]
 extract [ InterestRateLeg1( item) ]
 extract [ item -> rateSpecification -> floatingRate -> initialRate ]
-filter  [ item -> priceExpression -> spreadType = Spread ]
+filter  [ item -> priceExpression -> spreadType = SpreadTypeEnum -> Spread ]
 extract [ item -> amount ]
 ```
 
 With CodeLens:
 
 ![image](https://user-images.githubusercontent.com/39260692/188479893-2441ad6b-c4d1-48de-9ff9-2f43a7493e0d.png)
+
+## Adopt feature to concatenate operations (part 2)
+
+The Core syntax will adopt the feature to concatenate operations where the previous step returns a list that must be processed as a list.
+
+### Example
+
+#### Before
+
+Rule syntax - the current rule expression concatenation syntax does not support processing as a list, therefore the `extract` of the initialRate attribute (e.g. a list of Price) cannot be separated from the function call.
+
+```
+extract FloatingRateSpread( InterestRatePayout -> rateSpecification -> floatingRate -> FloatingRateSpread )
+```
+```
+func FloatingRateSpread:
+   inputs: prices Price (0..*)
+   output: spread number (0..1)
+```
+
+#### After
+
+The proposed concatenation syntax supports processing as a list using the `extract all` syntax.
+
+```
+extract     [ item -> rateSpecification -> floatingRate ]
+extract all [ FloatingRateSpread( item ) ]
+```
+
+      
+
+
+
+
+
+
 
 
 
