@@ -121,11 +121,19 @@ The DSL underlying technology and Rosetta application infrastructure both suppor
 
 In the example below, the type and cardinality information has been inferred and overlayed in grey text.  This is a UI feature…
 
+Written code:
 ```
 prices
-    extract _Price_ [ item -> priceType ]
-    filter _PriceTypeEnum_ [ item = PriceTypeEnum->AssetPrice ]
+    extract [ item -> priceType ]
+    filter [ item = PriceTypeEnum->AssetPrice ]
 ```
+
+CodeLens information overlayed in grey text over the written code:
+
+![image](https://user-images.githubusercontent.com/39260692/188462307-afb81713-2851-472b-9237-08241319f4f0.png)
+
+
+
 
 This feature would require further analysis to determine feasibility and effort to implement.
 
