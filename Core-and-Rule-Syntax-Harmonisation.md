@@ -138,20 +138,6 @@ This feature would require further analysis to determine feasibility and effort 
 
 The Core syntax will adopt the feature to concatenate operations.
 
-### Syntax
-
-#### Before (as part of Rule syntax)
-
-All Rule syntax expressions must begin with an “extract” or “filter when”.  In the Rule syntax path expressions must begin with the type name, e.g. ReportableEvent -> reportableTrade -> trade.
-
-<rule-expression>
-    then <rule-expression>
-
-#### After (as part of Core syntax)
-
-<expression>
-    then <expression>
-
 ### Example
 
 #### Before
@@ -167,7 +153,7 @@ extract TradeForEvent( ReportableEvent )
     then extract Price -> amount
 ```
 
-Core syntax (inline expression)
+Core syntax (as an inline expression)
 
 ```
 InterestRateLeg1( TradeForEvent( reportableEvent ) -> tradeableProduct -> product ) -> rateSpecification -> floatingRate -> initialRate
@@ -175,7 +161,7 @@ InterestRateLeg1( TradeForEvent( reportableEvent ) -> tradeableProduct -> produc
     map [ item -> amount ]
 ```
 
-Core syntax (function)
+Core syntax (as a function)
 
 ```
 alias trade: TradeForEvent( reportableEvent )
