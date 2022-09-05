@@ -119,7 +119,7 @@ func ExtractPriceType:
 
 The DSL underlying technology and Rosetta application infrastructure both support CodeLens, which allows for information to be displayed over the code to assist the user.
 
-In the example below, the type and cardinality information has been inferred and overlayed in grey text.  This is a UI feature…
+In the example below, the type and cardinality information has been inferred and overlayed in grey text.  Note that is a UI feature.
 
 Written code:
 ```
@@ -132,32 +132,29 @@ CodeLens information overlayed in grey text over the written code:
 
 ![image](https://user-images.githubusercontent.com/39260692/188462307-afb81713-2851-472b-9237-08241319f4f0.png)
 
-
-
-
 This feature would require further analysis to determine feasibility and effort to implement.
-
-
-
-
  
-Adopt then keyword to concatenate operations
-The Core syntax will adopt the “then” keyword to concatenate operations.
+## Adopt feature to concatenate operations
 
-Syntax
-Before (as part of Rule syntax)
+The Core syntax will adopt the feature to concatenate operations.
+
+### Syntax
+
+#### Before (as part of Rule syntax)
+
 All Rule syntax expressions must begin with an “extract” or “filter when”.  In the Rule syntax path expressions must begin with the type name, e.g. ReportableEvent -> reportableTrade -> trade.
 
 <rule-expression>
     then <rule-expression>
 
-After (as part of Core syntax)
+#### After (as part of Core syntax)
 
 <expression>
     then <expression>
 
-Example
-Before
+## Example
+
+### Before
 
 Rule syntax:
 
