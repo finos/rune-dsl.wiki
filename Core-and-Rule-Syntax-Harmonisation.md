@@ -146,19 +146,20 @@ Rule syntax:
 
 ```
 extract TradeForEvent( ReportableEvent ) 
-    then extract Trade -> tradableProduct -> product
-    then extract InterestRateLeg1( Product )
-    then extract InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
-    then filter when Price -> priceExpression -> spreadType = SpreadTypeEnum -> Spread
-    then extract Price -> amount
+then extract Trade -> tradableProduct -> product
+then extract InterestRateLeg1( Product )
+then extract InterestRatePayout -> rateSpecification -> floatingRate -> initialRate
+then filter when Price -> priceExpression -> spreadType = SpreadTypeEnum -> Spread
+then extract Price -> amount
 ```
 
 Core syntax (as an inline expression)
 
 ```
-InterestRateLeg1( TradeForEvent( reportableEvent ) -> tradeableProduct -> product ) -> rateSpecification -> floatingRate -> initialRate
-    filter [ item -> priceExpression -> spreadType = SpreadTypeEnum -> Spread ]
-    map [ item -> amount ]
+InterestRateLeg1( TradeForEvent( reportableEvent ) -> tradeableProduct -> product ) 
+    -> rateSpecification -> floatingRate -> initialRate
+        filter [ item -> priceExpression -> spreadType = SpreadTypeEnum -> Spread ]
+        map [ item -> amount ]
 ```
 
 Core syntax (as a function)
@@ -182,17 +183,18 @@ Note that:
 Written code:
 
 ```
-extract ReportableEvent TradeForEvent( item ) 
-    extract [ item -> tradableProduct -> product ]
-    extract [ InterestRateLeg1( item) ]
-    extract [ item -> rateSpecification -> floatingRate -> initialRate ]
-    filter  [ item -> priceExpression -> spreadType = Spread ]
-    extract [ item -> amount ]
+extract [ TradeForEvent( item ) ]
+extract [ item -> tradableProduct -> product ]
+extract [ InterestRateLeg1( item) ]
+extract [ item -> rateSpecification -> floatingRate -> initialRate ]
+filter  [ item -> priceExpression -> spreadType = Spread ]
+extract [ item -> amount ]
 ```
 
 With CodeLens:
 
-![image](https://user-images.githubusercontent.com/39260692/188473725-7327626d-650f-4d34-ac08-c1dcda4a908d.png)
+![image](https://user-images.githubusercontent.com/39260692/188479893-2441ad6b-c4d1-48de-9ff9-2f43a7493e0d.png)
+
 
 
 
