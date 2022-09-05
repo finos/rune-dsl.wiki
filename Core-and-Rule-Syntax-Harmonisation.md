@@ -317,7 +317,7 @@ reporting rule FloatingRateSpread:
 Written code:
 
 ```
-reporting rule FloatingRateSpread:
+reporting rule FloatingRateForSpreadType:
     [regulatoryReference ESMA EMIR Refit table "2h" dataElement "87"]
     inputs: 
         reportableEvent ReportableEvent (1..1)
