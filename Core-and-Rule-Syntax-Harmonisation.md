@@ -121,10 +121,11 @@ The DSL underlying technology and Rosetta application infrastructure both suppor
 
 In the example below, the type and cardinality information has been inferred and overlayed in grey text.  This is a UI feature…
 
-prices Price (0..*)
-    extract [ item Price -> priceType ]
-    filter when [ item PriceTypeEnum = PriceTypeEnum->AssetPrice ]
-
+```
+prices
+    extract _Price_ [ item -> priceType ]
+    filter _PriceTypeEnum_ [ item = PriceTypeEnum->AssetPrice ]
+```
 
 This feature would require further analysis to determine feasibility and effort to implement.
 
