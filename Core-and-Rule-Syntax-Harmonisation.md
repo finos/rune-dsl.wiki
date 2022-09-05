@@ -40,12 +40,13 @@ If TradeForEvent was implemented as a func:
 
 `extract TradeForEvent( ReportableEvent ) `
  
-### List Keywords – extract and filter when 
+### List Keywords – `extract` and `filter when` 
 
-The Rule keywords extract and filter when are equivalent to the Rosetta keywords map and filter.  Users have generally expressed a preference for extract and filter when.
+The Rule keywords `extract` and `filter when` are equivalent to the Rosetta keywords `map` and `filter`.  Users have generally expressed a preference for `extract` over `map`.
 
-Concatenate operations with then keyword
-The Rule syntax supports the ability to chain together operations using the then keyword.  This allows users to break larger operations into a set of smaller steps which can help with readability.  This feature should be part of the updated Rosetta syntax.
+### Concatenate operations with `then` keyword
+
+The Rule syntax supports the ability to chain together operations using the `then` keyword.  This allows users to break larger operations into a set of smaller steps which can help with readability.  This feature should be part of the updated Rosetta syntax.
 
 ```
 extract TradeForEvent( ReportableEvent )
@@ -56,29 +57,37 @@ extract TradeForEvent( ReportableEvent )
 
 This section details the proposed changes to the Core and Rule syntax.
 
-Adopt List Keywords – extract and filter when
-The Core syntax will adopt the preferred keywords for processing lists, e.g. “extract” and “filter when”, replacing “map” and “filter”.
+Adopt List Keyword – `extract`
 
-The following syntax and examples show expressions that contain a default list parameter, “item”.  There are further examples in the Appendix that use a named list parameter.  
+The Core syntax will adopt the preferred keyword for processing list items, e.g. `extract` replacing `map`.
 
-Syntax
-Before
+The following syntax and examples show expressions that contain a default list parameter, `item`.  There are further examples in the Appendix that use a named list parameter.  
 
+## Syntax
+
+### Before
+
+```
 set outputList:
     inputList
         map [<Expression to modify item>]
         filter [<Boolean expression to filter item>]
+```
 
-After
+### After
 
+```
 set outputList:
     inputList
         extract [<Expression to modify item>]
         filter when [<Boolean expression to filter item>]
+```
 
-Example
-Before
+## Example
 
+### Before
+
+```
 func ExtractPriceType: 
     inputs:
         prices Price (0..*)
@@ -89,10 +98,11 @@ func ExtractPriceType:
         prices 
             map [ item -> priceType ]
             filter [ item = PriceTypeEnum->AssetPrice ]
+```
 
+### After
 
-After
-
+```
 func ExtractPriceType: 
     inputs:
         prices Price (0..*)
@@ -103,7 +113,7 @@ func ExtractPriceType:
         prices 
             extract [ item -> priceType ]
             filter when [ item = PriceTypeEnum->AssetPrice ]
-
+```
  
 Implement CodeLens feature to show “item” type and cardinality in Rosetta
 The DSL underlying technology and Rosetta application infrastructure both support CodeLens, which allows for information to be displayed over the code to assist the user.
