@@ -298,6 +298,7 @@ reporting rule FloatingRateSpread
 
 #### After
 
+Written code:
 
 ```
 reporting rule FloatingRateSpread:
@@ -312,6 +313,8 @@ reporting rule FloatingRateSpread:
     only-element
     as "9.999 Floating rate spread of leg 1"
 ```
+
+Written code:
 
 ```
 reporting rule FloatingRateSpread:
@@ -331,27 +334,26 @@ reporting rule FloatingRateSpread:
     as "9.999 Floating rate spread of leg 1"
 ```
 
+# Auto-formatting
 
-Auto-formatting
+Implement auto-formatting so all code is uniform.
 
+# Implementation (Draft)
 
-
-Implementation
-
-1.	Support rules as either Rule or Core syntax 
-2.	Top level report code generator
-3.	Release
-4.	Add CodeLen simple use case in DSL (CodeLens support in Rosetta can be investigated in parallel) 
-5.	Reporting rule syntax optionally match function syntax with matching args
-6.	Add rule/function chaining functionality (optional use of extract)
-7.	Add extract all keyword
-8.	Release?
-9.	Add deprecation warnings on all blueprints syntax
-10.	Release
-11.	Update all DRR rules (using extract)
-12.	Delete Blueprints syntax
-13.	Update CDM and all other models (to use extract)
-14.	Replace top-level report code generator with func generator
+1. Support rules as either Rule or Core syntax 
+2. Top level report code generator
+3. Release
+4. Add CodeLen simple use case in DSL (CodeLens support in Rosetta can be investigated in parallel) 
+5. Reporting rule syntax optionally match function syntax with matching args
+6. Add rule/function chaining functionality (optional use of extract)
+7. Add extract all keyword
+8. Release?
+9. Add deprecation warnings on all blueprints syntax
+10. Release
+11. Update all DRR rules (using extract)
+12. Delete Blueprints syntax
+13. Update CDM and all other models (to use extract)
+14. Replace top-level report code generator with func generator
  
 # Appendix
 
