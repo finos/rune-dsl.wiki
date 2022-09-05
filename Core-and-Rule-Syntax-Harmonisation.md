@@ -218,10 +218,15 @@ func FloatingRateSpread:
 
 The proposed concatenation syntax supports processing as a list using the `extract all` syntax.
 
+Written code:
 ```
 extract     [ item -> rateSpecification -> floatingRate ]
 extract all [ FloatingRateSpread( item ) ]
 ```
+
+With CodeLens:
+
+![image](https://user-images.githubusercontent.com/39260692/188488935-0e0b0cf3-4bbf-45c6-a6e3-9a111534fc4f.png)
 
       
 
