@@ -181,12 +181,14 @@ Note that:
 
 Written code:
 
+```
 extract ReportableEvent TradeForEvent( item ) 
     extract [ item -> tradableProduct -> product ]
     extract [ InterestRateLeg1( item) ]
     extract [ item -> rateSpecification -> floatingRate -> initialRate ]
     filter  [ item -> priceExpression -> spreadType = Spread ]
     extract [ item -> amount ]
+```
 
 With CodeLens:
 
