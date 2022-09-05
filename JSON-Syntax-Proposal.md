@@ -131,7 +131,7 @@ Vincent Juge has created an ISDA CDM DSL to ease the development of code utilizi
 
 Using the Rosetta code generator for Java, the CDM is translated into a Java model. Industry users can then use this model to ease the development of their financial application. However, using this generated model directly is verbose in some cases (e.g., to instantiate a generated class such as `Trade` using the generated builder pattern). This is where this “CDM DSL” comes in: it automatically generates the boilerplate Java code to instantiate a CDM data type.
 
-In contrast, the present proposal will primarily have an impact for CDM developers (and a minor influence on the Java generator). This proposal acts on how the CDM is developed and how the Java model is generated, whereas Vincent’s DSL acts on how this Java model is consumed. 
+In contrast, the present proposal will primarily have an impact for CDM developers (and a minor influence on the Java generator). This proposal acts on how the CDM is developed and how the Java model is *generated*, whereas Vincent’s DSL acts on how this Java model is *consumed*. 
 
 In terms of dependencies: 
 * Rosetta is a dependency of the CDM. (The proposal acts here) 
