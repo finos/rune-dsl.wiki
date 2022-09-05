@@ -42,11 +42,11 @@ If TradeForEvent was implemented as a func:
  
 ### List Keywords – `extract` and `filter when` 
 
-The Rule keywords `extract` and `filter when` are equivalent to the Rosetta keywords `map` and `filter`.  Users have generally expressed a preference for `extract` over `map`.
+The Rule keywords `extract` and `filter when` are equivalent to the Rosetta keywords `map` and `filter`.  Users have generally expressed a preference for `extract` over `map`, and somewhat neutral on `filter when` over `filter`.
 
 ### Concatenate operations with `then` keyword
 
-The Rule syntax supports the ability to chain together operations using the `then` keyword.  This allows users to break larger operations into a set of smaller steps which can help with readability.  This feature should be part of the updated Rosetta syntax.
+The Rule syntax supports the ability to chain together operations using the `then` keyword.  This allows users to break larger operations into a set of smaller steps which can help with readability.
 
 ```
 extract TradeForEvent( ReportableEvent )
@@ -57,15 +57,15 @@ extract TradeForEvent( ReportableEvent )
 
 This section details the proposed changes to the Core and Rule syntax.
 
-Adopt List Keyword – `extract`
+## Adopt List Keyword – `extract`
 
 The Core syntax will adopt the preferred keyword for processing list items, e.g. `extract` replacing `map`.
 
 The following syntax and examples show expressions that contain a default list parameter, `item`.  There are further examples in the Appendix that use a named list parameter.  
 
-## Syntax
+###  Syntax
 
-### Before
+#### Before
 
 ```
 set outputList:
@@ -74,7 +74,7 @@ set outputList:
         filter [<Boolean expression to filter item>]
 ```
 
-### After
+#### After
 
 ```
 set outputList:
@@ -83,9 +83,9 @@ set outputList:
         filter when [<Boolean expression to filter item>]
 ```
 
-## Example
+### Example
 
-### Before
+#### Before
 
 ```
 func ExtractPriceType: 
@@ -100,7 +100,7 @@ func ExtractPriceType:
             filter [ item = PriceTypeEnum->AssetPrice ]
 ```
 
-### After
+#### After
 
 ```
 func ExtractPriceType: 
