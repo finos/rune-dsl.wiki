@@ -274,11 +274,15 @@ With CodeLens:
   
 ## Reporting rules allow multiple inputs parameters / multiple cardinality
 
-Add a mandatory inputs and output declaration in the Reporting Rule syntax.  This has a few advantages:
+Add optional inputs and output declaration (same format as `func`) in the Reporting Rule syntax.  
+
+This has a few advantages:
 
 - Multiple inputs can be specified (currently only one allowed)
 - Input parameters can have multiple cardinality (currently only single cardinality allowed)
 - The rule expression can be validated against the declared input and output type/cardinality rather than analysing the surrounding rules.
+
+
 
 ### Example
 
