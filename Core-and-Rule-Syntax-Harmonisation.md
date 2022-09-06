@@ -115,11 +115,11 @@ func ExtractPriceType:
             filter [ item = PriceTypeEnum->AssetPrice ]
 ```
  
-## Implement CodeLens feature to overlay type and cardinality in Rosetta UI
+## Implement CodeLens/Inlay feature to overlay type and cardinality in Rosetta UI
 
 The DSL underlying technology and Rosetta application infrastructure both support CodeLens, which allows for information to be displayed over the code to assist the user.
 
-In the example below, the type and cardinality information has been inferred and overlayed in grey text.  Note that is a UI feature.
+In the example below, the type and cardinality information has been inferred and overlayed in grey text.  Note that is a UI feature, and the appearance may not exactly match the example below.
 
 Written code:
 ```
