@@ -80,7 +80,7 @@ set outputList:
 set outputList:
     inputList
         extract [<Expression to modify item>]
-        filter when [<Boolean expression to filter item>]
+        filter [<Boolean expression to filter item>]
 ```
 
 ### Example
