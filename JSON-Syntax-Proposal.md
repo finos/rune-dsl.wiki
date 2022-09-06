@@ -77,7 +77,7 @@ ProductIdentification {
 ```
 Note that - in a sense - writing `...` is reduntant because Rosetta can easily derive which variables are absent and automatically set them to `empty`. However, the benefit of making this explicit with `...` is that validation can be more thorough and might prevent additional mistakes. Here are two examples that illustrate this.
 
-1. **Setting attributes to `empty` implicitly might sometimes be unintentional.**
+#### 1. **Setting attributes to `empty` implicitly might sometimes be unintentional.**
 
 Suppose we have a type with a list of booleans `x` and two optional integers `y` and `z`.
 ```rosetta
@@ -97,7 +97,7 @@ Rosetta wouldn't complain because it assumes that we want to set `z` to `empty`.
 
 Of course, this is a toy example, but in the CDM it is common practice to have types with many optional properties (more than 10 sometimes), and it becomes easier to forget one. This feature makes it explicit when a user wants to set everything to `empty`, and it lets Rosetta help prevent mistakes.
 
-2. **Implicitly setting every absent attribute to `empty` can be problematic during refactoring.**
+#### 2. **Implicitly setting every absent attribute to `empty` can be problematic during refactoring.**
 
 Suppose we have a type with required attributes `x` and `y`,
 ```rosetta
