@@ -75,7 +75,51 @@ ProductIdentification {
   productIdentifier: empty 
 } 
 ```
-Note that if assigning empty to absent attributes would be done implicitly instead, it would be easy to accidentally forget to assign an attribute. The benefit of making this explicit with `...` is that validation will be more thorough and might prevent additional mistakes. 
+Note that - in a sense - writing `...` is reduntant because Rosetta can easily derive which variables are absent and automatically set them to `empty`. However, the benefit of making this explicit with `...` is that validation can be more thorough and might prevent additional mistakes. Here are two examples that illustrate this.
+
+1. **Setting attributes to `empty` implicitly might sometimes be unintentional.**
+
+Suppose we have a type with a list of booleans `x` and two optional integers `y` and `z`.
+```rosetta
+type A:
+  x boolean (0..*)
+  y int (0..1)
+  z int (0..1)
+```
+Suppose we would like to instantiate `A` with every attribute set, but that we forgot to set `z`, e.g.,
+```rosetta
+A {
+  x: [True, False],
+  y: 5
+}
+```
+Rosetta wouldn't complain because it assumes that we want to set `z` to `empty`. However, with the additional `...` syntax, Rosetta would tell me that we were missing the `z` property, and we would either have to set `z` to a value or add `...` to the end of the expression.
+
+Of course, this is a toy example, but in the CDM it is common practice to have types with many optional properties (more than 10 sometimes), and it becomes easier to forget one. This feature makes it explicit when a user wants to set everything to `empty`, and it lets Rosetta help prevent mistakes.
+
+2. **Implicitly setting every absent attribute to `empty` can be problematic during refactoring.**
+
+Suppose we have a type with required attributes `x` and `y`,
+```rosetta
+type B:
+  x int (1..1)
+  y boolean (1..*)
+```
+and we have tens or hundreds of expressions such as
+```rosetta
+B {
+  x: GetMyFavoriteNumber(),
+  y: [True, False]
+}
+```
+written all over the place throughout our model. Suppose now that we want to make a small adjustment to the `B` type by adding a list `z`, e.g.,
+```rosetta
+type B:
+  x int (1..1)
+  y boolean (1..*)
+  z int (0..*)
+```
+which we typically want to set to some value while instantiating `B`. Without the `...` syntax, Rosetta assumes we want to set it to empty and doesn't notify us of any problem. However, with the `...`  syntax, Rosetta will complain at every location where we instantiate `B`, forcing us to be explicit about setting `z` to empty or to some other value.
 
 ## Direct implications for the CDM 
 
