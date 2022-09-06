@@ -77,7 +77,7 @@ ProductIdentification {
 ```
 Note that - in a sense - writing `...` is reduntant because Rosetta can easily derive which attributes are absent and automatically set them to `empty`. However, the benefit of making this explicit with `...` is that validation can be more thorough and might prevent additional mistakes. Here are two examples that illustrate this.
 
-#### 1. **Setting attributes to `empty` implicitly might sometimes be unintentional.**
+#### 1. **Setting attributes to `empty` implicitly might be unintentional.**
 
 Suppose we have a type with a list of booleans `x` and two optional integers `y` and `z`.
 ```rosetta
