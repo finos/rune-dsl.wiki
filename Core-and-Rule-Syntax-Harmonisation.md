@@ -333,13 +333,14 @@ reporting rule FloatingRateForSpreadType:
     output: 
         spread number (0..1)
     set spread:
-      extract [ TradeForEvent ]
-      extract [ ProductForTrade ]
-      extract [ InterestRateLeg1 ]
-      extract [ item -> rateSpecification -> floatingRate -> initialRate ]
-      filter  [ item -> priceExpression -> spreadType = spreadType ]
-      extract [ item -> amount ]
-      only-element
+      reportableEvent
+          extract [ TradeForEvent ]
+          extract [ ProductForTrade ]
+          extract [ InterestRateLeg1 ]
+          extract [ item -> rateSpecification -> floatingRate -> initialRate ]
+          filter  [ item -> priceExpression -> spreadType = spreadType ]
+          extract [ item -> amount ]
+          only-element
     as "9.999 Floating rate spread of leg 1"
 ```
 With CodeLens:
