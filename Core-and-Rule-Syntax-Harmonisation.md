@@ -42,7 +42,7 @@ If TradeForEvent was implemented as a func:
  
 ### List Keywords – `extract` and `filter when` 
 
-The Rule keywords `extract` and `filter when` are equivalent to the Rosetta keywords `map` and `filter`.  Users have generally expressed a preference for `extract` over `map`, and somewhat neutral on `filter when` over `filter`.
+The Rule keywords `extract` and `filter when` are equivalent to the Rosetta keywords `map` and `filter`.  Users have generally expressed a preference for `extract` over `map`, and somewhat mixed / neutral on `filter when` over `filter`.
 
 ### Concatenate operations with `then` keyword
 
