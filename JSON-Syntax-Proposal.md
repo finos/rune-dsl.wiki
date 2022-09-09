@@ -45,7 +45,45 @@ Employee {
 ```
 Furthermore, these expressions will be validated automatically by our type system to guarantee correctness, i.e., no attributes were forgotten and each attribute is of the right type. 
 
-Note that properties may be written in any order (see the `salary` and `isSeniorMember` properties of Michael Scott). 
+Note that properties may be written in any order (see the `salary` and `isSeniorMember` properties of Michael Scott).
+
+In the example above, we used simple literals to set the properties of our employees, but these values may actually be any arbitrary Rosetta expression, e.g.,
+```
+type Person: 
+  name string (1..1) 
+  age  number (1..1) 
+
+type Employee: 
+  person         Person   (1..1) 
+  salary         number   (1..1) 
+  isSeniorMember boolean  (1..1) 
+  mentor         Employee (0..1) 
+
+func MkDwight:
+    output:
+        employee Employee (1..1)
+    alias dwight: Person { 
+        name: "Dwight Schrute",
+        age: 25
+    } 
+
+    alias michael: Person { 
+        name: "Michael Scott",
+        age: 68
+    } 
+
+    set employee: Employee { 
+        person: dwight,
+        salary: GetSalaryForPerson(dwight),
+        isSeniorMember: dwight -> age > 67,
+        mentor: Employee {
+            person: michael,
+            isSeniorMember: michael -> age > 67,
+            salary: GetSalaryForPerson(michael),
+            mentor: empty
+        }
+    } 
+```
 
 ### Additional triple-dot syntax for assigning empty to all absent attributes 
 
