@@ -1,4 +1,4 @@
-This page contains CDM functions that have Java implementations, and discusses what new DSL syntax would be required to migrate the functions expressed only in Rosetta.  It is not an exhaustive (or comprehensive or up-to-date) list of functions with Java implementations.
+This page contains CDM functions that have Java implementations, and discusses what new DSL syntax would be required to migrate to functions expressed only in Rosetta.  It is not an exhaustive (or comprehensive or up-to-date) list of functions with Java implementations.
 
 # Iterate two lists in parallel
 
